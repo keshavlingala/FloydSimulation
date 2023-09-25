@@ -1,0 +1,22 @@
+
+.home-module {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  gap: 1em;
+  .left, .right {
+    padding: 1em;
+  }
+}
+
+.left {
+  background-color: blue;
+  display: flex;
+  width: 30%;
+}
+.right{
+  display: flex;
+  background-color: red;
+  width: 70%;
+}
+
