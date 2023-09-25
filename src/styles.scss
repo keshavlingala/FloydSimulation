@@ -1,1 +1,25 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+// Deep Purple and Green
+$FloydApp-primary: mat.define-palette(mat.$deep-purple-palette);
+$FloydApp-accent: mat.define-palette(mat.$amber-palette);
+$FloydApp-warn: mat.define-palette(mat.$red-palette);
+
+$FloydApp-theme: mat.define-light-theme((
+  color: (
+    primary: $FloydApp-primary,
+    accent: $FloydApp-accent,
+    warn: $FloydApp-warn,
+  )
+));
+@include mat.all-component-themes($FloydApp-theme);
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
