@@ -4,19 +4,30 @@
   flex-direction: row;
   width: 100%;
   gap: 1em;
+
   .left, .right {
     padding: 1em;
   }
 }
 
 .left {
-  background-color: blue;
+  border: 1px solid black;
   display: flex;
   width: 30%;
-}
-.right{
-  display: flex;
-  background-color: red;
-  width: 70%;
+  flex-direction: column;
 }
 
+.right {
+  display: flex;
+  width: 70%;
+  height: 80vh;
+}
+
+#cy {
+  width: 100%;
+  height: 100%;
+  border: 1px solid black;
+}
+.drag-item{
+  z-index: 1;
+}

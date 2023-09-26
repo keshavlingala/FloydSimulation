@@ -1,9 +1,17 @@
 <div class="home-module">
   <div class="left">
-    Left
+    <mat-form-field>
+      <textarea #code rows="10" matInput>
+      </textarea>
+    </mat-form-field>
+    <button (click)="add(code.value)" mat-raised-button color="primary">Add</button>
+    <h2>Elements</h2>
+    <div>
+      <mat-chip class="drag-item" draggable="true">Node</mat-chip>
+    </div>
   </div>
   <div class="right">
-    <app-network [data]="data"></app-network>
+    <div id="cy"></div>
   </div>
 </div>
 
