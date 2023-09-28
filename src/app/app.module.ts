@@ -12,9 +12,11 @@ import {MatSlideToggleModule} from "@angular/material/slide-toggle";
 import {MatSliderModule} from "@angular/material/slider";
 import {MatCheckboxModule} from "@angular/material/checkbox";
 import {MatRadioModule} from "@angular/material/radio";
-import {FormsModule} from "@angular/forms";
+import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {CdkDrag} from "@angular/cdk/drag-drop";
 import {MatChipsModule} from "@angular/material/chips";
+import {NgxJsonViewerModule} from "ngx-json-viewer";
+import {MatSnackBarModule} from "@angular/material/snack-bar";
 
 @NgModule({
   declarations: [
@@ -35,6 +37,9 @@ import {MatChipsModule} from "@angular/material/chips";
     FormsModule,
     CdkDrag,
     MatChipsModule,
+    NgxJsonViewerModule,
+    ReactiveFormsModule,
+    MatSnackBarModule
   ],
   providers: [],
   bootstrap: [AppComponent]

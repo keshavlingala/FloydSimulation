@@ -1,255 +1,171 @@
 import {Component, OnInit} from '@angular/core';
-import cytoscape, {Core} from 'cytoscape';
+import cytoscape, {Core, Singular} from 'cytoscape';
+import {FormControl, FormGroup} from "@angular/forms";
+import {MatSnackBar} from "@angular/material/snack-bar";
+import place from '../../assets/place.json'
+import FloydWarshallAlgorithm from "../FloydWarshallAlgorithm";
+
 
 @Component({
-  selector: 'app-home',
-  templateUrl: './home.component.html',
-  styleUrls: ['./home.component.scss']
+  selector: 'app-home', templateUrl: './home.component.html', styleUrls: ['./home.component.scss']
 })
 export class HomeComponent implements OnInit {
-  elements = {
-    nodes: [
-      {
-        data: {
-          id: "n0"
-        }
-      },
-      {
-        data: {
-          id: "n1"
-        }
-      },
-      {
-        data: {
-          id: "n2"
-        }
-      },
-      {
-        data: {
-          id: "n3"
-        }
-      },
-      {
-        data: {
-          id: "n4"
-        }
-      },
-      {
-        data: {
-          id: "n5"
-        }
-      },
-      {
-        data: {
-          id: "n6"
-        }
-      },
-      {
-        data: {
-          id: "n7"
-        }
-      },
-      {
-        data: {
-          id: "n8"
-        }
-      },
-      {
-        data: {
-          id: "n9"
-        }
-      },
-      {
-        data: {
-          id: "n10"
-        }
-      },
-      {
-        data: {
-          id: "n11"
-        }
-      },
-      {
-        data: {
-          id: "n12"
-        }
-      },
-      {
-        data: {
-          id: "n13"
-        }
-      },
-      {
-        data: {
-          id: "n14"
-        }
-      },
-      {
-        data: {
-          id: "n15"
-        }
-      },
-      {
-        data: {
-          id: "n16"
-        }
-      }
-    ].map(d => {
-      return {data: {id: d.data.id, duck: 'duck'}}
-    }),
-    edges: [
-      {
-        data: {
-          source: "n0",
-          target: "n1"
-        }
-      },
-      {
-        data: {
-          source: "n1",
-          target: "n2"
-        }
-      },
-      {
-        data: {
-          source: "n1",
-          target: "n3"
-        }
-      },
-      {
-        data: {
-          source: "n2",
-          target: "n7"
-        }
-      },
-      //{ data: { source: "n2", target: "n11" } },
-      {
-        data: {
-          source: "n2",
-          target: "n16"
-        }
-      },
-      //{ data: { source: "n3", target: "n4" } },
-      {
-        data: {
-          source: "n3",
-          target: "n16"
-        }
-      },
-      {
-        data: {
-          source: "n4",
-          target: "n5"
-        }
-      },
-      {
-        data: {
-          source: "n4",
-          target: "n6"
-        }
-      },
-      {
-        data: {
-          source: "n6",
-          target: "n8"
-        }
-      },
-      {
-        data: {
-          source: "n8",
-          target: "n9"
-        }
-      },
-      {
-        data: {
-          source: "n8",
-          target: "n10"
-        }
-      },
-      {
-        data: {
-          source: "n11",
-          target: "n12"
-        }
-      },
-      {
-        data: {
-          source: "n12",
-          target: "n13"
-        }
-      },
-      {
-        data: {
-          source: "n13",
-          target: "n14"
-        }
-      },
-      {
-        data: {
-          source: "n13",
-          target: "n15"
-        }
-      }
-    ].map(d => {
-      return {
-        data: {
-          source: d.data.source,
-          target: d.data.target,
-          label: d.data.source + '-' + d.data.target
-        }
-      }
-    })
-  }
-  styles = [
-    {
-      selector: 'node',
-      style: {
-        'background-color': 'red',
-        'label': 'data(duck)'
-      }
-    },
-    {
-      selector: 'edge',
-      style: {
-        'line-color': '#1b1b1b',
-        'target-arrow-color': '#ccc',
-        'target-arrow-shape': 'triangle',
-        'curve-style': 'bezier',
-        'label': 'data(label)'
-      }
-    }
+  nodeSize = 80
+  elements = [
+    ...place
   ]
+  styles = [{
+    selector: 'node', style: {
+      'background-fit': 'cover',
+      'background-image': 'data(image)',
+      'label': 'data(id)',
+      'font-weight': 'bold',
+      'text-outline-color': '#ffc107',
+      'font-size': '0.9em',
+      'width': this.nodeSize,
+      'height': this.nodeSize,
+      'text-valign': 'top',
+      'text-halign': 'center',
+    }
+  }, {
+    selector: 'node:selected', style: {
+      'border-width': 5, 'border-color': '#ffc107',
+    }
+  }, {
+    selector: 'edge', style: {
+      'line-color': '#ffc107',
+      'target-arrow-color': '#ffc107',
+      'target-arrow-shape': 'triangle',
+      'curve-style': 'bezier',
+      'label': 'data(distance)',
+      'width': 8,
+      'loop-direction': '90deg',
+      'loop-sweep': '-45deg',
+    }
+  }]
   cy!: Core;
+  elementData: any = null
 
+  edgeCreation = {
+    source: '', target: '',
+  }
+
+  formGroup: FormGroup = new FormGroup({
+    newNodeName: new FormControl(''),
+    nodeSize: new FormControl(this.nodeSize),
+  })
+  debugMode: any = true;
+
+  constructor(private snack: MatSnackBar,) {
+  }
+
+  get isEdge() {
+    return this.elementData !== null && this.elementData.source !== undefined
+  }
 
   ngOnInit() {
     // @ts-ignore
     window.cytoscape = cytoscape({
       container: document.getElementById('cy'),
+      boxSelectionEnabled: true,
+
       elements: this.elements,
       layout: {
-        name: 'breadthfirst',
+        name: 'cose',
+        padding: 80,
       },
+      // @ts-ignore
       style: this.styles,
-      minZoom: 0.5,
-      maxZoom: 2,
+      minZoom: 0.2,
+      maxZoom: 3,
       panningEnabled: true,
     })
     // @ts-ignore
     this.cy = window.cytoscape
-    this.cy.on('tap', (evt) => {
-      console.log('tapped ', evt);
-      evt.target.addClass('red');
+    this.cy.on('tap', 'node', (evt) => {
+      evt.preventDefault()
+      let ele = evt.target as Singular
+      this.elementData = ele.data()
     });
-  }
-
-  add(value: string) {
-    this.cy.add({
-      group: 'nodes',
-      data: {weight: 75, dp: [1, 2, 3, 4]},
-      position: {x: 200, y: 200},
-      style: {'background-color': 'blue', label: 'something'}
+    this.cy.on('boxselect', 'node', (evt) => {
+      this.elementData = this.cy.nodes(':selected')
+        .map(ele => ele.data())
+    })
+    this.cy.on('dblclick', 'node', (evt) => {
+      evt.preventDefault()
+      if (this.edgeCreation.source === '') {
+        this.edgeCreation.source = evt.target.id()
+        this.snack.open('Double Click on Target Node to Add Edge', 'Cancel')
+          .onAction().subscribe(() => {
+          this.snack.dismiss()
+          this.edgeCreation.source = ''
+        })
+      } else {
+        this.edgeCreation.target = evt.target.id()
+        let data = this.cy.add({
+          data: {
+            source: this.edgeCreation.source,
+            target: this.edgeCreation.target,
+            label: this.edgeCreation.source + '-' + this.edgeCreation.target
+          }
+        })
+        this.elementData = data.data()
+        this.edgeCreation.source = ''
+        this.edgeCreation.target = ''
+        this.snack.dismiss()
+      }
+    });
+    this.cy.on('tap', 'edge', (event) => {
+      event.preventDefault()
+      let ele = event.target as Singular
+      this.elementData = ele.data()
     })
   }
 
+  add(value: string) {
+
+  }
+
+  addNewNode() {
+    if (this.formGroup.get('newNodeName')?.value === '') return
+    let newNodeName = this.formGroup.get('newNodeName')?.value
+    this.formGroup.get('newNodeName')?.setValue('')
+    this.cy.add({
+      data: {
+        id: newNodeName,
+        image: `https://picsum.photos/seed/${newNodeName}/${this.nodeSize}/${this.nodeSize}`
+      }
+    })
+  }
+
+  deleteSelected() {
+    if (this.elementData === null) return
+    if (this.elementData.length > 0) {
+      this.elementData.forEach((ele: any) => {
+        this.cy.remove('#' + ele.id)
+      })
+      this.elementData = null
+      return
+    }
+    this.cy.remove('#' + this.elementData.id)
+    this.elementData = null
+  }
+
+  resetLayout() {
+    this.cy.layout({
+      name: 'cose',
+      padding: 80,
+    }).run()
+  }
+
+  runForNode() {
+    // Reset Edges
+    this.cy.edges().forEach((ele) => {
+
+    })
+    const floyd = new FloydWarshallAlgorithm(this.cy.edges(), this.cy.nodes())
+    console.log(this.elementData)
+    console.log(floyd.computeNodePaths(this.elementData.id))
+    floyd.computeNodePaths(this.elementData.id)
+  }
 }

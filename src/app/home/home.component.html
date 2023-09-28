@@ -1,17 +1,31 @@
 <div class="home-module">
   <div class="left">
-    <mat-form-field>
-      <textarea #code rows="10" matInput>
-      </textarea>
-    </mat-form-field>
-    <button (click)="add(code.value)" mat-raised-button color="primary">Add</button>
-    <h2>Elements</h2>
-    <div>
-      <mat-chip class="drag-item" draggable="true">Node</mat-chip>
+    <h4>Actions</h4>
+    <div class="row">
+      <label>Debug Mode</label>
+      <mat-slide-toggle color="accent" [(ngModel)]="debugMode"></mat-slide-toggle>
+    </div>
+    <div class="form" [formGroup]="formGroup">
+      <mat-form-field appearance="outline">
+        <mat-label>Enter a node name</mat-label>
+        <input matInput formControlName="newNodeName" (keyup.enter)="addNewNode()" placeholder="Node name">
+      </mat-form-field>
+    </div>
+    <button mat-flat-button color="accent" (click)="resetLayout()">Reset Layout</button>
+    <span *ngIf="edgeCreation.source">
+      Adding Edge from <mat-chip>{{edgeCreation.source}}</mat-chip>, double click the target node
+    </span>
+    <div *ngIf="debugMode&&elementData!!" class="data-browser">
+      <h4>Data Browser</h4>
+      <ngx-json-viewer [json]="elementData" [expanded]="false"></ngx-json-viewer>
+    </div>
+    <div class="row" *ngIf="elementData">
+      <button mat-stroked-button color="warn" (click)="deleteSelected()">Delete Selected Node</button>
+      <button mat-raised-button (click)="runForNode()">Run</button>
+      <button mat-raised-button color="warn" *ngIf="isEdge">Block</button>
     </div>
   </div>
   <div class="right">
     <div id="cy"></div>
   </div>
 </div>
-
