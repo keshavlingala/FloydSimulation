@@ -17,6 +17,7 @@ import {CdkDrag} from "@angular/cdk/drag-drop";
 import {MatChipsModule} from "@angular/material/chips";
 import {NgxJsonViewerModule} from "ngx-json-viewer";
 import {MatSnackBarModule} from "@angular/material/snack-bar";
+import {MatSelectModule} from "@angular/material/select";
 
 @NgModule({
   declarations: [
@@ -39,7 +40,8 @@ import {MatSnackBarModule} from "@angular/material/snack-bar";
     MatChipsModule,
     NgxJsonViewerModule,
     ReactiveFormsModule,
-    MatSnackBarModule
+    MatSnackBarModule,
+    MatSelectModule
   ],
   providers: [],
   bootstrap: [AppComponent]

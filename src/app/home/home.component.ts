@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import cytoscape, {Core, Singular} from 'cytoscape';
+import cytoscape, {Core, NodeCollection, Singular} from 'cytoscape';
 import {FormControl, FormGroup} from "@angular/forms";
 import {MatSnackBar} from "@angular/material/snack-bar";
 import place from '../../assets/place.json'
@@ -18,7 +18,7 @@ export class HomeComponent implements OnInit {
     selector: 'node', style: {
       'background-fit': 'cover',
       'background-image': 'data(image)',
-      'label': 'data(id)',
+      'label': 'data(name)',
       'font-weight': 'bold',
       'text-outline-color': '#ffc107',
       'font-size': '0.9em',
@@ -45,7 +45,7 @@ export class HomeComponent implements OnInit {
   }]
   cy!: Core;
   elementData: any = null
-
+  nodes: NodeCollection | null = null
   edgeCreation = {
     source: '', target: '',
   }
@@ -53,6 +53,9 @@ export class HomeComponent implements OnInit {
   formGroup: FormGroup = new FormGroup({
     newNodeName: new FormControl(''),
     nodeSize: new FormControl(this.nodeSize),
+    start: new FormControl(''),
+    end: new FormControl(''),
+    param: new FormControl('distance'),
   })
   debugMode: any = true;
 
@@ -120,6 +123,35 @@ export class HomeComponent implements OnInit {
       let ele = event.target as Singular
       this.elementData = ele.data()
     })
+
+    this.nodes = this.cy.nodes()
+
+
+    this.cy.edges().forEach((ele) => {
+
+    })
+    const floydDist = new FloydWarshallAlgorithm(this.cy.edges(), this.cy.nodes(), 'distance')
+    const floydTime = new FloydWarshallAlgorithm(this.cy.edges(), this.cy.nodes(), 'time')
+
+    this.nodes.forEach(source => {
+      const resDist = floydDist.computeNodePaths(source.id())
+      const resTime = floydTime.computeNodePaths(source.id())
+      // console.log(res)
+
+      const distanceData: { [key: string]: any } = {}
+      const timeData: { [key: string]: any } = {}
+      resDist.forEach((ele, idx) => {
+        if (ele == null) return
+        distanceData[ele.targetId + ''] = ele
+      })
+      resTime.forEach((ele, idx) => {
+        if (ele == null) return
+        timeData[ele.targetId + ''] = ele
+      })
+      source.data('distance', distanceData)
+      source.data('time', timeData)
+    })
+
   }
 
   add(value: string) {
@@ -160,12 +192,32 @@ export class HomeComponent implements OnInit {
 
   runForNode() {
     // Reset Edges
-    this.cy.edges().forEach((ele) => {
 
+  }
+
+  getShortestPath() {
+    let start = this.formGroup.get('start').value as string
+    let end = this.formGroup.get('end').value as string
+    let param = this.formGroup.get('param').value as string
+    console.log({start, end})
+    try {
+      this.cy.getElementById(start).data()[param][end].pathEdges.forEach((edge: any) => {
+        this.cy.getElementById(edge.id).style({
+          'line-color': '#ff0000',
+          'target-arrow-color': 'blue',
+        })
+      })
+    } catch (e) {
+      this.snack.open('Path not Found for selected Places', 'OK',{duration: 3000})
+    }
+  }
+
+  resetPath() {
+    this.cy.edges().forEach((ele) => {
+      ele.style({
+        'line-color': '#ffc107',
+        'target-arrow-color': '#ffc107',
+      })
     })
-    const floyd = new FloydWarshallAlgorithm(this.cy.edges(), this.cy.nodes())
-    console.log(this.elementData)
-    console.log(floyd.computeNodePaths(this.elementData.id))
-    floyd.computeNodePaths(this.elementData.id)
   }
 }

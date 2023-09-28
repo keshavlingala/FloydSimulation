@@ -10,7 +10,30 @@
         <mat-label>Enter a node name</mat-label>
         <input matInput formControlName="newNodeName" (keyup.enter)="addNewNode()" placeholder="Node name">
       </mat-form-field>
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Enter a node name</mat-label>
+          <mat-select formControlName="start" placeholder="Source">
+            <mat-option *ngFor="let node of nodes" [value]="node.id()">{{node.data().name}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Enter a node name</mat-label>
+          <mat-select formControlName="end" placeholder="Source">
+            <mat-option *ngFor="let node of nodes" [value]="node.id()">{{node.data().name}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <mat-form-field appearance="outline">
+        <mat-label>Shortest</mat-label>
+        <mat-select formControlName="param">
+          <mat-option value="distance">Distance</mat-option>
+          <mat-option value="time">Time</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <button mat-raised-button color="primary" (click)="getShortestPath()">Find Shortest Path</button>
     </div>
+    <button mat-flat-button color="warn" (click)="resetPath()">Reset Path</button>
     <button mat-flat-button color="accent" (click)="resetLayout()">Reset Layout</button>
     <span *ngIf="edgeCreation.source">
       Adding Edge from <mat-chip>{{edgeCreation.source}}</mat-chip>, double click the target node

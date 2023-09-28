@@ -1,4 +1,4 @@
-import {EdgeCollection, EdgeSingular, NodeCollection, NodeSingular} from "cytoscape";
+import {EdgeCollection, NodeCollection} from "cytoscape";
 
 type Graph = number[][];
 const INF = Infinity;
@@ -10,7 +10,7 @@ export default class FloydWarshallAlgorithm {
   paths: number[][] = []
   nodeIds: string[]
 
-  constructor(private edges: EdgeCollection, private nodes: NodeCollection) {
+  constructor(private edges: EdgeCollection, private nodes: NodeCollection, param: string) {
     this.nodeIds = nodes.map((ele, idx) => ele.id())
     // Graph Creation
     const graph: number[][] = Array.from({length: this.nodeIds.length}, () => Array(this.nodeIds.length).fill(Infinity));
@@ -20,7 +20,7 @@ export default class FloydWarshallAlgorithm {
     edges.forEach(edge => {
       const sourceIndex = this.nodeIds.indexOf(edge.source().id());
       const targetIndex = this.nodeIds.indexOf(edge.target().id());
-      graph[sourceIndex][targetIndex] = +edge.data('distance');
+      graph[sourceIndex][targetIndex] = +edge.data(param);
     })
     this.graph = graph
     const n = nodes.length
@@ -72,16 +72,15 @@ export default class FloydWarshallAlgorithm {
     return path;
   };
 
-  computeNodePaths(sourceId: string): any {
-    let res= this.nodeIds.map(target => {
-      if (sourceId === target) return {
-        pathEdges: null,
-        shortestDistance: null,
-        shortestPath: [sourceId],
-      } as FloydNodeData
+  computeNodePaths(sourceId: string) {
+    let floydData;
+    let res2 = this.nodeIds.map(target => {
+      if (sourceId === target) {
+        return null
+      }
       return this.getData(sourceId, target, this.nodes, this.edges)
     })
-
+    return res2
   }
 
 
@@ -94,10 +93,11 @@ export default class FloydWarshallAlgorithm {
     for (let i = 0; i < path.length - 1; i++) {
       let source = this.nodeIds[path[i]]
       let target = this.nodeIds[path[i + 1]]
-      shortestPathEdges.push(edges.filter(`[source="${source}"][target="${target}"]`).first())
+      shortestPathEdges.push(edges.filter(`[source="${source}"][target="${target}"]`).first().data())
     }
     return {
       sourceId,
+      targetId,
       pathEdges: shortestPathEdges,
       shortestDistance: this.dist[source][target],
       shortestPath: path.map(i => i + ''),
@@ -106,8 +106,9 @@ export default class FloydWarshallAlgorithm {
 }
 
 export interface FloydNodeData {
-  sourceId: string,
-  pathEdges?: (EdgeSingular | NodeSingular)[],
+  sourceId?: string,
+  targetId?: string,
+  pathEdges?: any[],
   shortestDistance?: number,
   shortestPath?: string[],
 }
