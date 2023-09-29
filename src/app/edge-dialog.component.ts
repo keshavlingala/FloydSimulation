@@ -5,12 +5,12 @@ import {Component} from '@angular/core';
   template: `
       <h1 mat-dialog-title>Add Edge Details</h1>
       <div mat-dialog-content>
-          <mat-form-field>
-              <mat-label>Distance</mat-label>
+          <mat-form-field appearance="outline">
+              <mat-label>Distance(Miles)</mat-label>
               <input matInput type="number" placeholder="Distance" [(ngModel)]="edgeCreation.distance">
           </mat-form-field>
-          <mat-form-field>
-              <mat-label>Time</mat-label>
+          <mat-form-field appearance="outline">
+              <mat-label>Time(Hours)</mat-label>
               <input matInput type="number" placeholder="Time" [(ngModel)]="edgeCreation.time">
           </mat-form-field>
       </div>

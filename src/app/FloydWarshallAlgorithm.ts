@@ -59,7 +59,7 @@ export default class FloydWarshallAlgorithm {
         }
       }
     }
-    console.table(graph)
+    console.table(this.dist)
   }
 
   reconstructPath = (start: number, end: number): number[] => {
@@ -105,9 +105,9 @@ export default class FloydWarshallAlgorithm {
       sourceId,
       targetId,
       pathEdges: shortestPathEdges,
-      shortestDistance: this.dist[source][target],
+      shortestUnit: this.dist[source][target],
       shortestPath: path.map(i => i + ''),
-    }
+    } as FloydNodeData
   }
 }
 
@@ -115,6 +115,6 @@ export interface FloydNodeData {
   sourceId?: string,
   targetId?: string,
   pathEdges?: any[],
-  shortestDistance?: number,
+  shortestUnit?: number,
   shortestPath?: string[],
 }

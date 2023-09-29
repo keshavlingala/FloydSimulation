@@ -6,10 +6,17 @@
       <mat-slide-toggle color="accent" [(ngModel)]="debugMode"></mat-slide-toggle>
     </div>
     <div class="form" [formGroup]="formGroup">
-      <mat-form-field appearance="outline">
-        <mat-label>Add new Place</mat-label>
-        <input matInput formControlName="newNodeName" (keyup.enter)="addNewNode()" placeholder="Node name">
-      </mat-form-field>
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Add new Place</mat-label>
+          <input matInput formControlName="newNodeName" (keyup.enter)="addNewNode()" placeholder="Node name">
+          <button *ngIf="formGroup.get('newNodeName').value" matSuffix mat-icon-button aria-label="Add"
+                  (click)="addNewNode()">
+            <mat-icon>add</mat-icon>
+          </button>
+        </mat-form-field>
+      </div>
+      <h4>Shortest Path Calculator</h4>
       <div class="row">
         <mat-form-field appearance="outline">
           <mat-label>Select Start</mat-label>
@@ -31,11 +38,14 @@
           <mat-option value="time">Time</mat-option>
         </mat-select>
       </mat-form-field>
-      <button mat-raised-button color="primary" (click)="getShortestPath()">Find Shortest Path</button>
+      <h4 class="colored">Shortest {{formGroup.get('param').value}} is {{getShortestUnit}}</h4>
+      <div class="row">
+        <button mat-raised-button color="primary" (click)="getShortestPath()">Show Shortest Path</button>
+        <button mat-flat-button color="warn" (click)="resetPath()">Reset Path</button>
+      </div>
     </div>
     <h4>Layout Actions</h4>
     <div class="row">
-      <button mat-flat-button color="warn" (click)="resetPath()">Reset Path</button>
       <button mat-flat-button color="accent" (click)="resetLayout()">Reset Layout</button>
     </div>
 
@@ -47,8 +57,9 @@
       <ngx-json-viewer [json]="elementData" [expanded]="false"></ngx-json-viewer>
     </div>
     <div class="row" *ngIf="elementData">
-      <button mat-stroked-button color="warn" (click)="deleteSelected()">Delete Selected Node</button>
-      <button mat-raised-button color="warn" *ngIf="isEdge" (click)="toggleBlock()">{{isBlocked?'Remove Block':'Add Block'}}</button>
+      <button mat-stroked-button color="warn" (click)="deleteSelected()">Delete</button>
+      <button mat-raised-button color="warn" *ngIf="isEdge"
+              (click)="toggleBlock()">{{isBlocked ? 'Remove Block' : 'Add Block'}}</button>
     </div>
   </div>
   <div class="right">

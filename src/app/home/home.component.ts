@@ -61,6 +61,15 @@ export class HomeComponent implements OnInit {
     return this.elementData !== null && this.elementData.isBlocked
   }
 
+  get getShortestUnit() {
+    let startId = this.formGroup.get('start').value as string
+    let endId = this.formGroup.get('end').value as string
+    let param = this.formGroup.get('param').value as string
+    if (startId == endId) return '0'
+    if (startId === '' || endId === '') return ''
+    return this.cy.getElementById(startId).data()[param][endId].shortestUnit
+  }
+
   ngOnInit() {
     // @ts-ignore
     window.cytoscape = cytoscape({
@@ -188,7 +197,7 @@ export class HomeComponent implements OnInit {
 
   resetPath() {
     this.cy.edges().forEach((ele) => {
-      if(ele.data('isBlocked')) return
+      if (ele.data('isBlocked')) return
       ele.style({
         'line-color': '#ffc107',
         'target-arrow-color': '#ffc107',
@@ -200,13 +209,13 @@ export class HomeComponent implements OnInit {
 
   toggleBlock() {
     let id = this.elementData.id
-    if(this.elementData.isBlocked) {
-    //   Unblock
+    if (this.elementData.isBlocked) {
+      //   Unblock
       this.cy.getElementById(id).style({
         'line-color': '#ffc107',
       })
-    }else{
-    //   Block
+    } else {
+      //   Block
       this.cy.getElementById(id).style({
         'line-color': '#ff0000',
       })
@@ -235,8 +244,6 @@ export class HomeComponent implements OnInit {
     this.nodes.forEach(source => {
       const resDist = floydDist.computeNodePaths(source.id())
       const resTime = floydTime.computeNodePaths(source.id())
-      // console.log(res)
-
       const distanceData: { [key: string]: any } = {}
       const timeData: { [key: string]: any } = {}
       resDist.forEach((ele, idx) => {
