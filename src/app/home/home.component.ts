@@ -4,66 +4,61 @@ import {FormControl, FormGroup} from "@angular/forms";
 import {MatSnackBar} from "@angular/material/snack-bar";
 import place from '../../assets/place.json'
 import FloydWarshallAlgorithm from "../FloydWarshallAlgorithm";
+import {MatDialog} from "@angular/material/dialog";
+import {EdgeDialogComponent} from "../edge-dialog.component";
+import {nodeSize, styles} from "../constants";
 
 
 @Component({
   selector: 'app-home', templateUrl: './home.component.html', styleUrls: ['./home.component.scss']
 })
 export class HomeComponent implements OnInit {
-  nodeSize = 80
   elements = [
     ...place
   ]
-  styles = [{
-    selector: 'node', style: {
-      'background-fit': 'cover',
-      'background-image': 'data(image)',
-      'label': 'data(name)',
-      'font-weight': 'bold',
-      'text-outline-color': '#ffc107',
-      'font-size': '0.9em',
-      'width': this.nodeSize,
-      'height': this.nodeSize,
-      'text-valign': 'top',
-      'text-halign': 'center',
-    }
-  }, {
-    selector: 'node:selected', style: {
-      'border-width': 5, 'border-color': '#ffc107',
-    }
-  }, {
-    selector: 'edge', style: {
-      'line-color': '#ffc107',
-      'target-arrow-color': '#ffc107',
-      'target-arrow-shape': 'triangle',
-      'curve-style': 'bezier',
-      'label': 'data(distance)',
-      'width': 8,
-      'loop-direction': '90deg',
-      'loop-sweep': '-45deg',
-    }
-  }]
+  styles = styles
   cy!: Core;
   elementData: any = null
   nodes: NodeCollection | null = null
   edgeCreation = {
     source: '', target: '',
   }
-
+  layout = {
+    name: 'cose',
+    idealEdgeLength: 100,
+    nodeOverlap: 20,
+    refresh: 20,
+    fit: true,
+    padding: 30,
+    randomize: false,
+    componentSpacing: 100,
+    nodeRepulsion: 400000,
+    edgeElasticity: 100,
+    nestingFactor: 5,
+    gravity: 80,
+    numIter: 1000,
+    initialTemp: 200,
+    coolingFactor: 0.95,
+    minTemp: 1.0
+  }
   formGroup: FormGroup = new FormGroup({
     newNodeName: new FormControl(''),
-    nodeSize: new FormControl(this.nodeSize),
     start: new FormControl(''),
     end: new FormControl(''),
     param: new FormControl('distance'),
   })
   debugMode: any = true;
 
-  constructor(private snack: MatSnackBar,) {
+  constructor(private snack: MatSnackBar,
+              private dialog: MatDialog) {
   }
 
   get isEdge() {
     return this.elementData !== null && this.elementData.source !== undefined
+  }
+
+  get isBlocked() {
+    return this.elementData !== null && this.elementData.isBlocked
   }
 
   ngOnInit() {
@@ -73,10 +68,8 @@ export class HomeComponent implements OnInit {
       boxSelectionEnabled: true,
 
       elements: this.elements,
-      layout: {
-        name: 'cose',
-        padding: 80,
-      },
+      // @ts-ignore
+      layout: this.layout,
       // @ts-ignore
       style: this.styles,
       minZoom: 0.2,
@@ -105,17 +98,24 @@ export class HomeComponent implements OnInit {
         })
       } else {
         this.edgeCreation.target = evt.target.id()
-        let data = this.cy.add({
-          data: {
-            source: this.edgeCreation.source,
-            target: this.edgeCreation.target,
-            label: this.edgeCreation.source + '-' + this.edgeCreation.target
-          }
+        this.dialog.open(EdgeDialogComponent, {
+          width: '250px',
+        }).afterClosed().subscribe((result) => {
+          let data = this.cy.add({
+            data: {
+              source: this.edgeCreation.source,
+              target: this.edgeCreation.target,
+              distance: result.distance,
+              time: result.time,
+              isBlocked: false,
+            }
+          })
+          this.elementData = data.data()
+          this.edgeCreation.source = ''
+          this.edgeCreation.target = ''
+          this.snack.dismiss()
+          this.recompute()
         })
-        this.elementData = data.data()
-        this.edgeCreation.source = ''
-        this.edgeCreation.target = ''
-        this.snack.dismiss()
       }
     });
     this.cy.on('tap', 'edge', (event) => {
@@ -124,12 +124,111 @@ export class HomeComponent implements OnInit {
       this.elementData = ele.data()
     })
 
-    this.nodes = this.cy.nodes()
-
-
-    this.cy.edges().forEach((ele) => {
-
+    this.recompute()
+    this.formGroup.get('param').valueChanges.subscribe((param) => {
+      this.cy.edges().forEach((ele) => {
+        ele.style({
+          'label': ele.data()[param]
+        })
+      })
     })
+  }
+
+  add(value: string) {
+
+  }
+
+  addNewNode() {
+    if (this.formGroup.get('newNodeName')?.value === '') return
+    let newNodeName = this.formGroup.get('newNodeName')?.value
+    this.formGroup.get('newNodeName')?.setValue('')
+    this.cy.add({
+      data: {
+        // id: will be generated automatically
+        image: `https://picsum.photos/seed/${newNodeName}/${nodeSize}/${nodeSize}`,
+        name: newNodeName,
+      }
+    })
+    this.recompute()
+  }
+
+  deleteSelected() {
+    if (this.elementData === null) return
+    if (this.elementData.length > 0) {
+      this.elementData.forEach((ele: any) => {
+        this.cy.remove('#' + ele.id)
+      })
+      this.elementData = null
+      return
+    }
+    this.cy.remove('#' + this.elementData.id)
+    this.elementData = null
+  }
+
+  resetLayout() {
+    this.cy.layout(this.layout).run()
+  }
+
+  getShortestPath() {
+    let start = this.formGroup.get('start').value as string
+    let end = this.formGroup.get('end').value as string
+    let param = this.formGroup.get('param').value as string
+    console.log({start, end})
+    try {
+      this.cy.getElementById(start).data()[param][end].pathEdges.forEach((edge: any) => {
+        this.cy.getElementById(edge.id).style({
+          'line-color': '#009688',
+          'target-arrow-color': '#4CAF50',
+        })
+      })
+    } catch (e) {
+      this.snack.open('Path not Found for selected Places', 'OK', {duration: 3000})
+    }
+  }
+
+  resetPath() {
+    this.cy.edges().forEach((ele) => {
+      if(ele.data('isBlocked')) return
+      ele.style({
+        'line-color': '#ffc107',
+        'target-arrow-color': '#ffc107',
+      })
+    })
+    this.formGroup.get('start').setValue('')
+    this.formGroup.get('end').setValue('')
+  }
+
+  toggleBlock() {
+    let id = this.elementData.id
+    if(this.elementData.isBlocked) {
+    //   Unblock
+      this.cy.getElementById(id).style({
+        'line-color': '#ffc107',
+      })
+    }else{
+    //   Block
+      this.cy.getElementById(id).style({
+        'line-color': '#ff0000',
+      })
+    }
+    this.cy.getElementById(id).data('isBlocked', !this.elementData.isBlocked)
+    // this.cy.getElementById(id).data('isBlocked', !this.elementData.isBlocked)
+    // this.elementData = this.cy.getElementById(id).data()
+    // if(!this.elementData.isBlocked) {
+    //   this.cy.getElementById(id).style({
+    //     'background-color': 'red',
+    //   })
+    // }else {
+    //   this.cy.getElementById(id).style({
+    //     'background-color': '#ffc107',
+    //   })
+    // }
+
+    this.recompute()
+  }
+
+  private recompute() {
+    this.nodes = this.cy.nodes()
     const floydDist = new FloydWarshallAlgorithm(this.cy.edges(), this.cy.nodes(), 'distance')
     const floydTime = new FloydWarshallAlgorithm(this.cy.edges(), this.cy.nodes(), 'time')
 
@@ -150,74 +249,6 @@ export class HomeComponent implements OnInit {
       })
       source.data('distance', distanceData)
       source.data('time', timeData)
-    })
-
-  }
-
-  add(value: string) {
-
-  }
-
-  addNewNode() {
-    if (this.formGroup.get('newNodeName')?.value === '') return
-    let newNodeName = this.formGroup.get('newNodeName')?.value
-    this.formGroup.get('newNodeName')?.setValue('')
-    this.cy.add({
-      data: {
-        id: newNodeName,
-        image: `https://picsum.photos/seed/${newNodeName}/${this.nodeSize}/${this.nodeSize}`
-      }
-    })
-  }
-
-  deleteSelected() {
-    if (this.elementData === null) return
-    if (this.elementData.length > 0) {
-      this.elementData.forEach((ele: any) => {
-        this.cy.remove('#' + ele.id)
-      })
-      this.elementData = null
-      return
-    }
-    this.cy.remove('#' + this.elementData.id)
-    this.elementData = null
-  }
-
-  resetLayout() {
-    this.cy.layout({
-      name: 'cose',
-      padding: 80,
-    }).run()
-  }
-
-  runForNode() {
-    // Reset Edges
-
-  }
-
-  getShortestPath() {
-    let start = this.formGroup.get('start').value as string
-    let end = this.formGroup.get('end').value as string
-    let param = this.formGroup.get('param').value as string
-    console.log({start, end})
-    try {
-      this.cy.getElementById(start).data()[param][end].pathEdges.forEach((edge: any) => {
-        this.cy.getElementById(edge.id).style({
-          'line-color': '#ff0000',
-          'target-arrow-color': 'blue',
-        })
-      })
-    } catch (e) {
-      this.snack.open('Path not Found for selected Places', 'OK',{duration: 3000})
-    }
-  }
-
-  resetPath() {
-    this.cy.edges().forEach((ele) => {
-      ele.style({
-        'line-color': '#ffc107',
-        'target-arrow-color': '#ffc107',
-      })
     })
   }
 }

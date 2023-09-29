@@ -1,0 +1,31 @@
+export const nodeSize = 80
+export const styles = [
+  {
+    selector: 'node', style: {
+      'background-fit': 'cover',
+      'background-image': 'data(image)',
+      'label': 'data(name)',
+      'font-weight': 'bold',
+      'text-outline-color': '#ffc107',
+      'font-size': '0.9em',
+      'width': nodeSize,
+      'height': nodeSize,
+      'text-valign': 'top',
+      'text-halign': 'center',
+    }
+  }, {
+    selector: 'node:selected', style: {
+      'border-width': 5, 'border-color': '#ffc107',
+    }
+  }, {
+    selector: 'edge', style: {
+      'line-color': '#ffc107',
+      'target-arrow-color': '#ffc107',
+      'target-arrow-shape': 'triangle',
+      'curve-style': 'bezier',
+      'label': 'data(distance)',
+      'width': 8,
+      'loop-direction': '90deg',
+      'loop-sweep': '-45deg',
+    }
+  }]
