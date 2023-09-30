@@ -100,6 +100,7 @@ export default class FloydWarshallAlgorithm {
       let source = this.nodeIds[path[i]]
       let target = this.nodeIds[path[i + 1]]
       shortestPathEdges.push(edges.filter(`[source="${source}"][target="${target}"]`).first().data())
+      
     }
     return {
       sourceId,
