@@ -181,6 +181,7 @@ export class HomeComponent implements OnInit {
   }
 
   getShortestPath() {
+    this.resetPath(false)
     let start = this.formGroup.get('start').value as string
     let end = this.formGroup.get('end').value as string
     let param = this.formGroup.get('param').value as string
@@ -197,7 +198,7 @@ export class HomeComponent implements OnInit {
     }
   }
 
-  resetPath() {
+  resetPath(clear=true) {
     this.cy.edges().forEach((ele) => {
       if (ele.data('isBlocked')) return
       ele.style({
@@ -205,8 +206,12 @@ export class HomeComponent implements OnInit {
         'target-arrow-color': '#ffc107',
       })
     })
-    this.formGroup.get('start').setValue('')
-    this.formGroup.get('end').setValue('')
+    if(clear)
+    {
+      this.formGroup.get('start').setValue('')
+      this.formGroup.get('end').setValue('')
+    }
+    
   }
 
   toggleBlock() {
