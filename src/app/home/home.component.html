@@ -1,22 +1,8 @@
 <div class="home-module">
-  <div class="left">
-    <h4>Actions</h4>
-    <div class="row">
-      <label>Debug Mode</label>
-      <mat-slide-toggle color="accent" [(ngModel)]="debugMode"></mat-slide-toggle>
-    </div>
-    <div class="form" [formGroup]="formGroup">
-      <div class="row">
-        <mat-form-field appearance="outline">
-          <mat-label>Add new Place</mat-label>
-          <input matInput formControlName="newNodeName" (keyup.enter)="addNewNode()" placeholder="Node name">
-          <button *ngIf="formGroup.get('newNodeName').value" matSuffix mat-icon-button aria-label="Add"
-                  (click)="addNewNode()">
-            <mat-icon>add</mat-icon>
-          </button>
-        </mat-form-field>
-      </div>
+  <div class="left" [formGroup]="formGroup">
+    <div class="form">
       <h4>Shortest Path Calculator</h4>
+      <h4 *ngIf="getShortestUnit" class="colored">Shortest {{form('param')}} is {{getShortestUnit}}</h4>
       <div class="row">
         <mat-form-field appearance="outline">
           <mat-label>Select Start</mat-label>
@@ -27,7 +13,9 @@
         <mat-form-field appearance="outline">
           <mat-label>Select End</mat-label>
           <mat-select formControlName="end" placeholder="Source">
-            <mat-option *ngFor="let node of nodes" [value]="node.id()">{{node.data().name}}</mat-option>
+            <mat-option *ngFor="let node of nodes" [value]="node.id()">
+              {{node.data().name}} <span *ngIf="getDistanceHere(node.id())" class="colored">({{getDistanceHere(node.id())}})</span>
+            </mat-option>
           </mat-select>
         </mat-form-field>
       </div>
@@ -38,28 +26,41 @@
           <mat-option value="time">Time</mat-option>
         </mat-select>
       </mat-form-field>
-      <h4 class="colored">Shortest {{formGroup.get('param').value}} is {{getShortestUnit}}</h4>
       <div class="row">
         <button mat-raised-button color="primary" (click)="getShortestPath()">Show Shortest Path</button>
         <button mat-flat-button color="warn" (click)="resetPath()">Reset Path</button>
       </div>
+      <div class="row">
+        <button mat-flat-button color="accent" (click)="resetLayout()">Change Layout</button>
+      </div>
     </div>
-    <h4>Layout Actions</h4>
+    <h4>Place Actions</h4>
     <div class="row">
-      <button mat-flat-button color="accent" (click)="resetLayout()">Reset Layout</button>
+      <mat-form-field appearance="outline">
+        <mat-label>Add new Place</mat-label>
+        <input matInput formControlName="newNodeName" (keyup.enter)="addNewNode()" placeholder="Node name">
+        <button *ngIf="form('newNodeName')" matSuffix mat-icon-button aria-label="Add"
+                (click)="addNewNode()">
+          <mat-icon>add</mat-icon>
+        </button>
+      </mat-form-field>
     </div>
 
     <span *ngIf="edgeCreation.source">
       Adding Edge from <mat-chip>{{edgeCreation.source}}</mat-chip>, double click the target node
     </span>
-    <div *ngIf="debugMode&&elementData!!" class="data-browser">
-      <h4>Data Browser</h4>
-      <ngx-json-viewer [json]="elementData" [expanded]="false"></ngx-json-viewer>
-    </div>
+    <h4>Misc Actions</h4>
     <div class="row" *ngIf="elementData">
       <button mat-stroked-button color="warn" (click)="deleteSelected()">Delete</button>
       <button mat-raised-button color="warn" *ngIf="isEdge"
               (click)="toggleBlock()">{{isBlocked ? 'Remove Block' : 'Add Block'}}</button>
+    </div>
+    <div class="row">
+      <mat-slide-toggle color="accent" formControlName="debugMode">Debug Mode</mat-slide-toggle>
+    </div>
+    <div *ngIf="form('debugMode')&&elementData!!" class="data-browser">
+      <h4>Data Browser</h4>
+      <ngx-json-viewer [json]="elementData" [expanded]="false"></ngx-json-viewer>
     </div>
   </div>
   <div class="right">

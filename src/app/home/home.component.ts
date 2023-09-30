@@ -29,25 +29,26 @@ export class HomeComponent implements OnInit {
     nodeOverlap: 20,
     refresh: 20,
     fit: true,
-    padding: 30,
-    randomize: false,
+    padding: 40,
+    randomize: true,
     componentSpacing: 100,
     nodeRepulsion: 400000,
     edgeElasticity: 100,
     nestingFactor: 5,
-    gravity: 80,
-    numIter: 1000,
+    // gravity: 50,
+    // numIter: 1000,
     initialTemp: 200,
-    coolingFactor: 0.95,
-    minTemp: 1.0
+    // coolingFactor: 0.95,
+    minTemp: 0.9,
+    animate: true,
   }
   formGroup: FormGroup = new FormGroup({
     newNodeName: new FormControl(''),
     start: new FormControl(''),
     end: new FormControl(''),
     param: new FormControl('distance'),
+    debugMode: new FormControl(true)
   })
-  debugMode: any = true;
 
   constructor(private snack: MatSnackBar,
               private dialog: MatDialog) {
@@ -65,8 +66,9 @@ export class HomeComponent implements OnInit {
     let startId = this.formGroup.get('start').value as string
     let endId = this.formGroup.get('end').value as string
     let param = this.formGroup.get('param').value as string
+    if (startId === '' || endId === '') return false
     if (startId == endId) return '0'
-    if (startId === '' || endId === '') return ''
+    if (this.cy.getElementById(startId).data()[param][endId] === undefined) return 'INF'
     return this.cy.getElementById(startId).data()[param][endId].shortestUnit
   }
 
@@ -81,7 +83,7 @@ export class HomeComponent implements OnInit {
       layout: this.layout,
       // @ts-ignore
       style: this.styles,
-      minZoom: 0.2,
+      minZoom: 0.5,
       maxZoom: 3,
       panningEnabled: true,
     })
@@ -96,7 +98,7 @@ export class HomeComponent implements OnInit {
       this.elementData = this.cy.nodes(':selected')
         .map(ele => ele.data())
     })
-    this.cy.on('dblclick', 'node', (evt) => {
+    this.cy.on('dblclick cxttapstart', 'node', (evt) => {
       evt.preventDefault()
       if (this.edgeCreation.source === '') {
         this.edgeCreation.source = evt.target.id()
@@ -234,6 +236,19 @@ export class HomeComponent implements OnInit {
     // }
 
     this.recompute()
+  }
+
+  getDistanceHere(endId: string) {
+    if (this.form('start') === '') return false
+    let startId = this.form('start')
+    let start = this.cy.getElementById(startId).data()
+    if (startId == endId) return '0'
+    if (start[this.form('param')][endId] === undefined) return 'INF'
+    return start[this.form('param')][endId].shortestUnit
+  }
+
+  form(controlName: string) {
+    return this.formGroup.get(controlName).value
   }
 
   private recompute() {

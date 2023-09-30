@@ -18,15 +18,17 @@ import {MatChipsModule} from "@angular/material/chips";
 import {NgxJsonViewerModule} from "ngx-json-viewer";
 import {MatSnackBarModule} from "@angular/material/snack-bar";
 import {MatSelectModule} from "@angular/material/select";
-import { EdgeDialogComponent } from './edge-dialog.component';
+import {EdgeDialogComponent} from './edge-dialog.component';
 import {MatDialogModule} from "@angular/material/dialog";
 import {MatIconModule} from "@angular/material/icon";
+import {InfoDialog} from "./InfoDialog";
 
 @NgModule({
   declarations: [
     AppComponent,
     HomeComponent,
     EdgeDialogComponent,
+    InfoDialog
   ],
   imports: [
     BrowserModule,

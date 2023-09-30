@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import {Component} from '@angular/core';
+import {MatDialog} from "@angular/material/dialog";
+import {InfoDialog} from "./InfoDialog";
 
 @Component({
   selector: 'app-root',
@@ -6,5 +8,14 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  title = 'FloydApp';
+  constructor(
+    private dialog: MatDialog
+  ) {
+  }
+
+  openInfo() {
+    this.dialog.open(InfoDialog, {
+      width: '500px'
+    });
+  }
 }
