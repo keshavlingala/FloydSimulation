@@ -24,6 +24,9 @@
             "outputPath": "dist/floyd-app",
             "index": "src/index.html",
             "main": "src/main.ts",
+            "allowedCommonJsDependencies": [
+              "cytoscape"
+            ],
             "polyfills": [
               "zone.js"
             ],
