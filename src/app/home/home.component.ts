@@ -4,66 +4,72 @@ import {FormControl, FormGroup} from "@angular/forms";
 import {MatSnackBar} from "@angular/material/snack-bar";
 import place from '../../assets/place.json'
 import FloydWarshallAlgorithm from "../FloydWarshallAlgorithm";
+import {MatDialog} from "@angular/material/dialog";
+import {EdgeDialogComponent} from "../edge-dialog.component";
+import {nodeSize, styles} from "../constants";
 
 
 @Component({
   selector: 'app-home', templateUrl: './home.component.html', styleUrls: ['./home.component.scss']
 })
 export class HomeComponent implements OnInit {
-  nodeSize = 80
   elements = [
     ...place
   ]
-  styles = [{
-    selector: 'node', style: {
-      'background-fit': 'cover',
-      'background-image': 'data(image)',
-      'label': 'data(name)',
-      'font-weight': 'bold',
-      'text-outline-color': '#ffc107',
-      'font-size': '0.9em',
-      'width': this.nodeSize,
-      'height': this.nodeSize,
-      'text-valign': 'top',
-      'text-halign': 'center',
-    }
-  }, {
-    selector: 'node:selected', style: {
-      'border-width': 5, 'border-color': '#ffc107',
-    }
-  }, {
-    selector: 'edge', style: {
-      'line-color': '#ffc107',
-      'target-arrow-color': '#ffc107',
-      'target-arrow-shape': 'triangle',
-      'curve-style': 'bezier',
-      'label': 'data(distance)',
-      'width': 8,
-      'loop-direction': '90deg',
-      'loop-sweep': '-45deg',
-    }
-  }]
+  styles = styles
   cy!: Core;
   elementData: any = null
   nodes: NodeCollection | null = null
   edgeCreation = {
     source: '', target: '',
   }
-
+  layout = {
+    name: 'cose',
+    idealEdgeLength: 100,
+    nodeOverlap: 20,
+    refresh: 20,
+    fit: true,
+    padding: 40,
+    randomize: true,
+    componentSpacing: 100,
+    nodeRepulsion: 400000,
+    edgeElasticity: 100,
+    nestingFactor: 5,
+    // gravity: 50,
+    // numIter: 1000,
+    initialTemp: 200,
+    // coolingFactor: 0.95,
+    minTemp: 0.9,
+    animate: true,
+  }
   formGroup: FormGroup = new FormGroup({
     newNodeName: new FormControl(''),
-    nodeSize: new FormControl(this.nodeSize),
     start: new FormControl(''),
     end: new FormControl(''),
     param: new FormControl('distance'),
+    debugMode: new FormControl(true)
   })
-  debugMode: any = true;
 
-  constructor(private snack: MatSnackBar,) {
+  constructor(private snack: MatSnackBar,
+              private dialog: MatDialog) {
   }
 
   get isEdge() {
     return this.elementData !== null && this.elementData.source !== undefined
+  }
+
+  get isBlocked() {
+    return this.elementData !== null && this.elementData.isBlocked
+  }
+
+  get getShortestUnit() {
+    let startId = this.formGroup.get('start').value as string
+    let endId = this.formGroup.get('end').value as string
+    let param = this.formGroup.get('param').value as string
+    if (startId === '' || endId === '') return false
+    if (startId == endId) return '0'
+    if (this.cy.getElementById(startId).data()[param][endId] === undefined) return 'INF'
+    return this.cy.getElementById(startId).data()[param][endId].shortestUnit
   }
 
   ngOnInit() {
@@ -73,13 +79,11 @@ export class HomeComponent implements OnInit {
       boxSelectionEnabled: true,
 
       elements: this.elements,
-      layout: {
-        name: 'cose',
-        padding: 80,
-      },
+      // @ts-ignore
+      layout: this.layout,
       // @ts-ignore
       style: this.styles,
-      minZoom: 0.2,
+      minZoom: 0.5,
       maxZoom: 3,
       panningEnabled: true,
     })
@@ -94,7 +98,7 @@ export class HomeComponent implements OnInit {
       this.elementData = this.cy.nodes(':selected')
         .map(ele => ele.data())
     })
-    this.cy.on('dblclick', 'node', (evt) => {
+    this.cy.on('dblclick cxttapstart', 'node', (evt) => {
       evt.preventDefault()
       if (this.edgeCreation.source === '') {
         this.edgeCreation.source = evt.target.id()
@@ -105,38 +109,24 @@ export class HomeComponent implements OnInit {
         })
       } else {
         this.edgeCreation.target = evt.target.id()
-        const weightInput = prompt('Enter the Distance for the edge:');
-        const timeInput = prompt('Enter the Time for the edge:');
-        if(weightInput == "0" || timeInput == "0")
-        {
-         
-          alert('Invalid weight or time. Please enter a valid number.');
-
-        }
-
-        else
-        {
-          const weight = parseInt(weightInput);
-          const timee = parseInt(timeInput);
-          if(!isNaN(weight) && !isNaN(timee))
-          {
-            let data = this.cy.add({
-              data: {
-                source: this.edgeCreation.source,
-                target: this.edgeCreation.target,
-                label: this.edgeCreation.source + '-' + this.edgeCreation.target,
-                distance: weight,
-                time: timee
-              }
-            })
-            this.elementData = data.data()
-            this.edgeCreation.source = ''
-            this.edgeCreation.target = ''
-            this.snack.dismiss()
-          }
-        }
-        
-        
+        this.dialog.open(EdgeDialogComponent, {
+          width: '250px',
+        }).afterClosed().subscribe((result) => {
+          let data = this.cy.add({
+            data: {
+              source: this.edgeCreation.source,
+              target: this.edgeCreation.target,
+              distance: result.distance,
+              time: result.time,
+              isBlocked: false,
+            }
+          })
+          this.elementData = data.data()
+          this.edgeCreation.source = ''
+          this.edgeCreation.target = ''
+          this.snack.dismiss()
+          this.recompute()
+        })
       }
     });
     this.cy.on('tap', 'edge', (event) => {
@@ -145,34 +135,14 @@ export class HomeComponent implements OnInit {
       this.elementData = ele.data()
     })
 
-    this.nodes = this.cy.nodes()
-
-
-    this.cy.edges().forEach((ele) => {
-
-    })
-    const floydDist = new FloydWarshallAlgorithm(this.cy.edges(), this.cy.nodes(), 'distance')
-    const floydTime = new FloydWarshallAlgorithm(this.cy.edges(), this.cy.nodes(), 'time')
-
-    this.nodes.forEach(source => {
-      const resDist = floydDist.computeNodePaths(source.id())
-      const resTime = floydTime.computeNodePaths(source.id())
-      // console.log(res)
-
-      const distanceData: { [key: string]: any } = {}
-      const timeData: { [key: string]: any } = {}
-      resDist.forEach((ele, idx) => {
-        if (ele == null) return
-        distanceData[ele.targetId + ''] = ele
+    this.recompute()
+    this.formGroup.get('param').valueChanges.subscribe((param) => {
+      this.cy.edges().forEach((ele) => {
+        ele.style({
+          'label': ele.data()[param]
+        })
       })
-      resTime.forEach((ele, idx) => {
-        if (ele == null) return
-        timeData[ele.targetId + ''] = ele
-      })
-      source.data('distance', distanceData)
-      source.data('time', timeData)
     })
-
   }
 
   add(value: string) {
@@ -185,10 +155,12 @@ export class HomeComponent implements OnInit {
     this.formGroup.get('newNodeName')?.setValue('')
     this.cy.add({
       data: {
-        id: newNodeName,
-        image: `https://picsum.photos/seed/${newNodeName}/${this.nodeSize}/${this.nodeSize}`
+        // id: will be generated automatically
+        image: `https://picsum.photos/seed/${newNodeName}/${nodeSize}/${nodeSize}`,
+        name: newNodeName,
       }
     })
+    this.recompute()
   }
 
   deleteSelected() {
@@ -205,15 +177,7 @@ export class HomeComponent implements OnInit {
   }
 
   resetLayout() {
-    this.cy.layout({
-      name: 'cose',
-      padding: 80,
-    }).run()
-  }
-
-  runForNode() {
-    // Reset Edges
-
+    this.cy.layout(this.layout).run()
   }
 
   getShortestPath() {
@@ -224,21 +188,89 @@ export class HomeComponent implements OnInit {
     try {
       this.cy.getElementById(start).data()[param][end].pathEdges.forEach((edge: any) => {
         this.cy.getElementById(edge.id).style({
-          'line-color': '#ff0000',
-          'target-arrow-color': 'blue',
+          'line-color': '#009688',
+          'target-arrow-color': '#4CAF50',
         })
       })
     } catch (e) {
-      this.snack.open('Path not Found for selected Places', 'OK',{duration: 3000})
+      this.snack.open('Path not Found for selected Places', 'OK', {duration: 3000})
     }
   }
 
   resetPath() {
     this.cy.edges().forEach((ele) => {
+      if (ele.data('isBlocked')) return
       ele.style({
         'line-color': '#ffc107',
         'target-arrow-color': '#ffc107',
       })
+    })
+    this.formGroup.get('start').setValue('')
+    this.formGroup.get('end').setValue('')
+  }
+
+  toggleBlock() {
+    let id = this.elementData.id
+    if (this.elementData.isBlocked) {
+      //   Unblock
+      this.cy.getElementById(id).style({
+        'line-color': '#ffc107',
+      })
+    } else {
+      //   Block
+      this.cy.getElementById(id).style({
+        'line-color': '#ff0000',
+      })
+    }
+    this.cy.getElementById(id).data('isBlocked', !this.elementData.isBlocked)
+    // this.cy.getElementById(id).data('isBlocked', !this.elementData.isBlocked)
+    // this.elementData = this.cy.getElementById(id).data()
+    // if(!this.elementData.isBlocked) {
+    //   this.cy.getElementById(id).style({
+    //     'background-color': 'red',
+    //   })
+    // }else {
+    //   this.cy.getElementById(id).style({
+    //     'background-color': '#ffc107',
+    //   })
+    // }
+
+    this.recompute()
+  }
+
+  getDistanceHere(endId: string) {
+    if (this.form('start') === '') return false
+    let startId = this.form('start')
+    let start = this.cy.getElementById(startId).data()
+    if (startId == endId) return '0'
+    if (start[this.form('param')][endId] === undefined) return 'INF'
+    return start[this.form('param')][endId].shortestUnit
+  }
+
+  form(controlName: string) {
+    return this.formGroup.get(controlName).value
+  }
+
+  private recompute() {
+    this.nodes = this.cy.nodes()
+    const floydDist = new FloydWarshallAlgorithm(this.cy.edges(), this.cy.nodes(), 'distance')
+    const floydTime = new FloydWarshallAlgorithm(this.cy.edges(), this.cy.nodes(), 'time')
+
+    this.nodes.forEach(source => {
+      const resDist = floydDist.computeNodePaths(source.id())
+      const resTime = floydTime.computeNodePaths(source.id())
+      const distanceData: { [key: string]: any } = {}
+      const timeData: { [key: string]: any } = {}
+      resDist.forEach((ele, idx) => {
+        if (ele == null) return
+        distanceData[ele.targetId + ''] = ele
+      })
+      resTime.forEach((ele, idx) => {
+        if (ele == null) return
+        timeData[ele.targetId + ''] = ele
+      })
+      source.data('distance', distanceData)
+      source.data('time', timeData)
     })
   }
 }
