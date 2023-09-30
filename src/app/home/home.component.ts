@@ -105,17 +105,38 @@ export class HomeComponent implements OnInit {
         })
       } else {
         this.edgeCreation.target = evt.target.id()
-        let data = this.cy.add({
-          data: {
-            source: this.edgeCreation.source,
-            target: this.edgeCreation.target,
-            label: this.edgeCreation.source + '-' + this.edgeCreation.target
+        const weightInput = prompt('Enter the Distance for the edge:');
+        const timeInput = prompt('Enter the Time for the edge:');
+        if(weightInput == "0" || timeInput == "0")
+        {
+         
+          alert('Invalid weight or time. Please enter a valid number.');
+
+        }
+
+        else
+        {
+          const weight = parseInt(weightInput);
+          const timee = parseInt(timeInput);
+          if(!isNaN(weight) && !isNaN(timee))
+          {
+            let data = this.cy.add({
+              data: {
+                source: this.edgeCreation.source,
+                target: this.edgeCreation.target,
+                label: this.edgeCreation.source + '-' + this.edgeCreation.target,
+                distance: weight,
+                time: timee
+              }
+            })
+            this.elementData = data.data()
+            this.edgeCreation.source = ''
+            this.edgeCreation.target = ''
+            this.snack.dismiss()
           }
-        })
-        this.elementData = data.data()
-        this.edgeCreation.source = ''
-        this.edgeCreation.target = ''
-        this.snack.dismiss()
+        }
+        
+        
       }
     });
     this.cy.on('tap', 'edge', (event) => {

@@ -7,19 +7,19 @@
     </div>
     <div class="form" [formGroup]="formGroup">
       <mat-form-field appearance="outline">
-        <mat-label>Enter a node name</mat-label>
+        <mat-label>Enter a Landmark</mat-label>
         <input matInput formControlName="newNodeName" (keyup.enter)="addNewNode()" placeholder="Node name">
       </mat-form-field>
       <div class="row">
         <mat-form-field appearance="outline">
-          <mat-label>Enter a node name</mat-label>
-          <mat-select formControlName="start" placeholder="Source">
+          <mat-label>Enter a Source name</mat-label>
+          <mat-select formControlName="start" placeholder="From Landmark">
             <mat-option *ngFor="let node of nodes" [value]="node.id()">{{node.data().name}}</mat-option>
           </mat-select>
         </mat-form-field>
         <mat-form-field appearance="outline">
-          <mat-label>Enter a node name</mat-label>
-          <mat-select formControlName="end" placeholder="Source">
+          <mat-label>Enter a destination name</mat-label>
+          <mat-select formControlName="end" placeholder="Your Destination">
             <mat-option *ngFor="let node of nodes" [value]="node.id()">{{node.data().name}}</mat-option>
           </mat-select>
         </mat-form-field>
@@ -43,7 +43,7 @@
       <ngx-json-viewer [json]="elementData" [expanded]="false"></ngx-json-viewer>
     </div>
     <div class="row" *ngIf="elementData">
-      <button mat-stroked-button color="warn" (click)="deleteSelected()">Delete Selected Node</button>
+      <button mat-stroked-button color="warn" (click)="deleteSelected()">Delete Selected Element</button>
       <button mat-raised-button (click)="runForNode()">Run</button>
       <button mat-raised-button color="warn" *ngIf="isEdge">Block</button>
     </div>
