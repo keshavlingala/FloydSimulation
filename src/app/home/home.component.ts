@@ -173,6 +173,7 @@ export class HomeComponent implements OnInit {
 
       }else{
       //   API Request and get Data
+        this.snack.open('Not Yet Implemented', 'OK', {duration: 3000})
       }
     })
   }
