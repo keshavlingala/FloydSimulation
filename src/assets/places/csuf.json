@@ -1,0 +1,100 @@
+[
+  {
+    "data": {
+      "id": "6129fadc-789c-412c-bc18-b16f3974daf9",
+      "name": "Pollak Library",
+      "image": "https://picsum.photos/seed/PollakLibrary/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "7fff74fc-2875-47d5-99e6-ede72e5dedae",
+      "name": "CS Building",
+      "image": "https://picsum.photos/seed/CSBuilding/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "7881d20c-9319-4959-a2a4-f375fefef4f6",
+      "name": "TSU",
+      "image": "https://picsum.photos/seed/TSU/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "3380fa2b-e8e2-4591-b027-70c9874ab3af",
+      "name": "ASU",
+      "image": "https://picsum.photos/seed/ASU/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "8353424c-49dc-41dc-9755-95e7541a9580",
+      "name": "Rec",
+      "image": "https://picsum.photos/seed/Rec/80/80"
+    }
+  },
+  {
+    "data": {
+      "source": "7fff74fc-2875-47d5-99e6-ede72e5dedae",
+      "target": "6129fadc-789c-412c-bc18-b16f3974daf9",
+      "distance": 2,
+      "time": 2,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "6129fadc-789c-412c-bc18-b16f3974daf9",
+      "target": "3380fa2b-e8e2-4591-b027-70c9874ab3af",
+      "distance": 5,
+      "time": 5,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "8353424c-49dc-41dc-9755-95e7541a9580",
+      "target": "3380fa2b-e8e2-4591-b027-70c9874ab3af",
+      "distance": 4,
+      "time": 5,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "3380fa2b-e8e2-4591-b027-70c9874ab3af",
+      "target": "8353424c-49dc-41dc-9755-95e7541a9580",
+      "distance": 4,
+      "time": 4,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "8353424c-49dc-41dc-9755-95e7541a9580",
+      "target": "7881d20c-9319-4959-a2a4-f375fefef4f6",
+      "distance": 4,
+      "time": 4,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "7881d20c-9319-4959-a2a4-f375fefef4f6",
+      "target": "6129fadc-789c-412c-bc18-b16f3974daf9",
+      "distance": 4,
+      "time": 4,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "7fff74fc-2875-47d5-99e6-ede72e5dedae",
+      "target": "3380fa2b-e8e2-4591-b027-70c9874ab3af",
+      "distance": 3,
+      "time": 3,
+      "isBlocked": false
+    }
+  }
+]

@@ -2,7 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import cytoscape, {Core, NodeCollection, Singular} from 'cytoscape';
 import {FormControl, FormGroup} from "@angular/forms";
 import {MatSnackBar} from "@angular/material/snack-bar";
-import place from '../../assets/place.json'
+import place from '../../assets/places/generic.json'
 import FloydWarshallAlgorithm from "../FloydWarshallAlgorithm";
 import {MatDialog} from "@angular/material/dialog";
 import {EdgeDialogComponent} from "../edge-dialog.component";
@@ -47,8 +47,20 @@ export class HomeComponent implements OnInit {
     start: new FormControl(''),
     end: new FormControl(''),
     param: new FormControl('distance'),
-    debugMode: new FormControl(true)
+    debugMode: new FormControl(true),
+    zipcode: new FormControl(''),
+    map: new FormControl('generic.json'),
   })
+  maps = [
+    {
+      name: 'Generic',
+      id: 'generic.json',
+    },
+    {
+      name: 'CSUF',
+      id: 'csuf.json',
+    }
+  ]
 
   constructor(private snack: MatSnackBar,
               private dialog: MatDialog) {
@@ -108,6 +120,11 @@ export class HomeComponent implements OnInit {
           this.edgeCreation.source = ''
         })
       } else {
+        if(this.edgeCreation.source === evt.target.id()) {
+          this.snack.open('Cannot Add Edge to Same Node', 'OK', {duration: 3000})
+          this.edgeCreation.source = ''
+          return
+        }
         this.edgeCreation.target = evt.target.id()
         this.dialog.open(EdgeDialogComponent, {
           width: '250px',
@@ -143,6 +160,21 @@ export class HomeComponent implements OnInit {
         })
       })
     })
+    this.formGroup.get('map').valueChanges.subscribe((newMap) => {
+      console.log(newMap)
+      if (newMap.endsWith('.json')) {
+        import ('../../assets/places/' + newMap).then((data) => {
+          this.cy.elements().remove()
+          this.cy.add(data.default)
+          this.resetLayout()
+          this.nodes = this.cy.nodes()
+          this.recompute()
+        })
+
+      }else{
+      //   API Request and get Data
+      }
+    })
   }
 
   add(value: string) {
@@ -156,7 +188,7 @@ export class HomeComponent implements OnInit {
     this.cy.add({
       data: {
         // id: will be generated automatically
-        image: `https://picsum.photos/seed/${newNodeName}/${nodeSize}/${nodeSize}`,
+        image: `https://picsum.photos/seed/${newNodeName.replace(' ','')}/${nodeSize}/${nodeSize}`,
         name: newNodeName,
       }
     })
@@ -290,6 +322,10 @@ export class HomeComponent implements OnInit {
     document.body.appendChild(downloadAnchorNode); // required for firefox
     downloadAnchorNode.click();
     downloadAnchorNode.remove();
+  }
+
+  enteredZipCode() {
+    this.formGroup.get('map')?.setValue(this.form('zipcode'))
   }
 
   private recompute() {

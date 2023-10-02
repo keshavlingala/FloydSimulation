@@ -14,7 +14,8 @@
           <mat-label>Select End</mat-label>
           <mat-select formControlName="end" placeholder="Source">
             <mat-option *ngFor="let node of nodes" [value]="node.id()">
-              {{node.data().name}} <span *ngIf="getDistanceHere(node.id())" class="colored">({{getDistanceHere(node.id())}})</span>
+              {{node.data().name}} <span *ngIf="getDistanceHere(node.id())"
+                                         class="colored">({{getDistanceHere(node.id())}})</span>
             </mat-option>
           </mat-select>
         </mat-form-field>
@@ -45,6 +46,14 @@
         </button>
       </mat-form-field>
     </div>
+    <mat-form-field appearance="outline">
+      <mat-label>Select Map</mat-label>
+      <mat-select formControlName="map">
+        <input placeholder="Zipcode" class="select-input" formControlName="zipcode" (blur)="enteredZipCode()">
+        <mat-option [value]="form('zipcode')">{{form('zipcode') || 'Type Above'}}</mat-option>
+        <mat-option *ngFor="let map of maps" [value]="map.id">{{map.name}}</mat-option>
+      </mat-select>
+    </mat-form-field>
 
     <span *ngIf="edgeCreation.source">
       Adding Edge from <mat-chip>{{edgeCreation.source}}</mat-chip>, double click the target node
