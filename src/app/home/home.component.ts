@@ -198,7 +198,7 @@ export class HomeComponent implements OnInit {
     }
   }
 
-  resetPath(clear=true) {
+  resetPath(clear = true) {
     this.cy.edges().forEach((ele) => {
       if (ele.data('isBlocked')) return
       ele.style({
@@ -206,12 +206,11 @@ export class HomeComponent implements OnInit {
         'target-arrow-color': '#ffc107',
       })
     })
-    if(clear)
-    {
+    if (clear) {
       this.formGroup.get('start').setValue('')
       this.formGroup.get('end').setValue('')
     }
-    
+
   }
 
   toggleBlock() {
@@ -254,6 +253,43 @@ export class HomeComponent implements OnInit {
 
   form(controlName: string) {
     return this.formGroup.get(controlName).value
+  }
+
+  exportJSON() {
+    // @ts-ignore
+    let data = (this.cy.elements().jsons() as any[]).map((ele) => {
+      if (ele.data.source === undefined) {
+        //  Node
+        return {
+          data: {
+            id: ele.data.id,
+            name: ele.data.name,
+            image: ele.data.image,
+          },
+        }
+      } else {
+        //   Edge
+        return {
+          data: {
+            source: ele.data.source,
+            target: ele.data.target,
+            distance: ele.data.distance,
+            time: ele.data.time,
+            isBlocked: ele.data.isBlocked,
+          }
+        }
+      }
+    })
+    //   download data as json
+    let fileName = prompt('Enter File Name') as string
+    if (fileName === null) return
+    let dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(data));
+    let downloadAnchorNode = document.createElement('a');
+    downloadAnchorNode.setAttribute("href", dataStr);
+    downloadAnchorNode.setAttribute("download", fileName + ".json");
+    document.body.appendChild(downloadAnchorNode); // required for firefox
+    downloadAnchorNode.click();
+    downloadAnchorNode.remove();
   }
 
   private recompute() {

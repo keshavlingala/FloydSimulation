@@ -49,19 +49,23 @@
     <span *ngIf="edgeCreation.source">
       Adding Edge from <mat-chip>{{edgeCreation.source}}</mat-chip>, double click the target node
     </span>
-    <h4>Misc Actions</h4>
     <div class="row" *ngIf="elementData">
       <button mat-stroked-button color="warn" (click)="deleteSelected()">Delete</button>
       <button mat-raised-button color="warn" *ngIf="isEdge"
               (click)="toggleBlock()">{{isBlocked ? 'Remove Block' : 'Add Block'}}</button>
     </div>
+    <h4>Debug Actions</h4>
     <div class="row">
-      <mat-slide-toggle color="accent" formControlName="debugMode">Debug Mode</mat-slide-toggle>
+      <mat-slide-toggle color="accent" formControlName="debugMode">Data Browser</mat-slide-toggle>
     </div>
     <div *ngIf="form('debugMode')&&elementData!!" class="data-browser">
       <h4>Data Browser</h4>
       <ngx-json-viewer [json]="elementData" [expanded]="false"></ngx-json-viewer>
     </div>
+    <button (click)="exportJSON()" mat-stroked-button color="primary">
+      <mat-icon>upload</mat-icon>
+      Export JSON
+    </button>
   </div>
   <div class="right">
     <div id="cy"></div>

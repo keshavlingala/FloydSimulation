@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {MatDialog} from "@angular/material/dialog";
 import {InfoDialog} from "./InfoDialog";
 
@@ -7,15 +7,21 @@ import {InfoDialog} from "./InfoDialog";
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
   constructor(
     private dialog: MatDialog
   ) {
   }
 
   openInfo() {
-    this.dialog.open(InfoDialog, {
-      width: '500px'
-    });
+    this.dialog.open(InfoDialog, {});
+    localStorage.clear()
+  }
+
+  ngOnInit() {
+    //   Open only 1st time
+    if (localStorage.getItem('visited') === null)
+      this.openInfo();
+    localStorage.setItem('visited', 'true')
   }
 }

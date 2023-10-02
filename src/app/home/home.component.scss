@@ -48,18 +48,10 @@
   gap: 0.5em;
 }
 
-.row {
-  display: flex;
-  flex-direction: row;
-  gap: 1em;
-  align-items: center;
-  *{
-    flex: 1;
-  }
-}
+
 .flex-small {
   flex: 0.1 !important;
 }
 .highlighted-button1 {
-  background-color: rgb(15, 105, 93); 
+  background-color: rgb(15, 105, 93);
 }
