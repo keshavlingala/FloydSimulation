@@ -4,10 +4,7 @@
   flex-direction: row;
   width: 100%;
   gap: 1em;
-
-  .left, .right {
-    padding: 1em;
-  }
+  padding-bottom: 1em;
 }
 
 .left {
@@ -16,12 +13,13 @@
   width: 30%;
   flex-direction: column;
   gap: 0.7em;
+  padding: 1em;
 }
 
 .right {
   display: flex;
   width: 70%;
-  height: 80vh;
+  height: 90vh;
 }
 
 #cy {
@@ -52,6 +50,7 @@
 .flex-small {
   flex: 0.1 !important;
 }
+
 .highlighted-button1 {
   background-color: rgb(15, 105, 93);
 }
