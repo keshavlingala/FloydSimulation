@@ -1,9 +1,10 @@
 <div class="home-module">
   <div class="left" [formGroup]="formGroup">
     <div class="form">
-      <h4>Shortest Path Calculator</h4>
-      <h4 *ngIf="getShortestUnit" class="colored">Shortest {{form('param')}} is {{getShortestUnit}}</h4>
-      <div class="row">
+      <h6>Shortest Path Calculator</h6>
+      <h6 *ngIf="formGroup.get('start').value && formGroup.get('end').value" class="colored">Shortest {{form('param')}}
+        is {{getShortestUnit}}</h6>
+      <div class="f-row">
         <mat-form-field appearance="outline">
           <mat-label>Select Start</mat-label>
           <mat-select formControlName="start" placeholder="Source">
@@ -27,16 +28,16 @@
           <mat-option value="time">Time</mat-option>
         </mat-select>
       </mat-form-field>
-      <div class="row">
+      <div class="f-row">
         <button mat-raised-button color="primary" (click)="getShortestPath()">Show Shortest Path</button>
         <button mat-flat-button color="warn" (click)="resetPath()">Reset Path</button>
       </div>
-      <div class="row">
+      <div class="f-row">
         <button mat-flat-button color="accent" (click)="resetLayout()">Change Layout</button>
       </div>
     </div>
-    <h4>Place Actions</h4>
-    <div class="row">
+    <h6>Place Actions</h6>
+    <div class="f-row">
       <mat-form-field appearance="outline">
         <mat-label>Add new Place</mat-label>
         <input matInput formControlName="newNodeName" (keyup.enter)="addNewNode()" placeholder="Node name">
@@ -58,17 +59,17 @@
     <span *ngIf="edgeCreation.source">
       Adding Edge from <mat-chip>{{edgeCreation.source}}</mat-chip>, double click the target node
     </span>
-    <div class="row" *ngIf="elementData">
+    <div class="f-row" *ngIf="elementData">
       <button mat-stroked-button color="warn" (click)="deleteSelected()">Delete</button>
       <button mat-raised-button color="warn" *ngIf="isEdge"
               (click)="toggleBlock()">{{isBlocked ? 'Remove Block' : 'Add Block'}}</button>
     </div>
-    <h4>Debug Actions</h4>
-    <div class="row">
+    <h6>Debug Actions</h6>
+    <div class="f-row">
       <mat-slide-toggle color="accent" formControlName="debugMode">Data Browser</mat-slide-toggle>
     </div>
     <div *ngIf="form('debugMode')&&elementData!!" class="data-browser">
-      <h4>Data Browser</h4>
+      <h6>Data Browser</h6>
       <ngx-json-viewer [json]="elementData" [expanded]="false"></ngx-json-viewer>
     </div>
     <button (click)="exportJSON()" mat-stroked-button color="primary">
@@ -79,4 +80,48 @@
   <div class="right">
     <div id="cy"></div>
   </div>
+</div>
+<div class="w-100">
+  <mat-tab-group>
+    <mat-tab label="Line Chart">
+      <canvas
+        baseChart
+        class="chart"
+        [data]="lineChartData"
+        [options]="{elements: {line: {tension: 0.5}}, responsive: true}"
+        [legend]="true"
+        type="line"
+      ></canvas>
+    </mat-tab>
+    <mat-tab label="Bar Chart">
+      <canvas
+        baseChart
+        class="chart"
+        [data]="scatterPlotData"
+        type="bubble"
+      ></canvas>
+    </mat-tab>
+    <mat-tab label="Dist Matrix">
+      <table class="table table-bordered">
+        <thead class="thead-dark">
+        <tr>
+          <th scope="col" class="bg-black text-white">-</th>
+          <th scope="col" *ngFor="let node of getLabels" class="bg-black text-white">
+            {{node}}
+          </th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let row of floydInstances.distance.dist; let i=index">
+          <th scope="row" class="bg-dark text-white">{{getLabels[i]}}</th>
+          <td *ngFor="let cell of row" class="cell">
+            {{ cell }}
+          </td>
+        </tr>
+        </tbody>
+      </table>
+
+
+    </mat-tab>
+  </mat-tab-group>
 </div>

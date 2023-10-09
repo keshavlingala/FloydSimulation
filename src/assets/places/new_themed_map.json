@@ -1,0 +1,207 @@
+[
+  {
+    "data": {
+      "id": "13148443-7cbd-4fc7-a1a8-d502d2cfb3f1",
+      "name": "Library",
+      "image": "https://picsum.photos/seed/Library/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "ea8dc780-29fd-464a-83b5-26aaa46290d5",
+      "name": "Cafeteria",
+      "image": "https://picsum.photos/seed/Cafeteria/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "ee6f6269-85b3-4fbb-a1ae-f6548d0f134d",
+      "name": "Gym",
+      "image": "https://picsum.photos/seed/Gym/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "eb251db9-da8c-4765-8c34-e6c1757bf7aa",
+      "name": "Dorm",
+      "image": "https://picsum.photos/seed/Dorm/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "1614e8d3-e148-4f8c-8447-6396785c6c0f",
+      "name": "Engineering",
+      "image": "https://picsum.photos/seed/Engineering/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "b65ff62e-7117-485a-9e30-0d62144e41ec",
+      "name": "Arts",
+      "image": "https://picsum.photos/seed/Arts/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "7019da89-7c32-4d27-b37d-3f56e6a80026",
+      "name": "Science",
+      "image": "https://picsum.photos/seed/Science/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "49dafd6f-0637-4296-a22d-d52ce5c0d390",
+      "name": "Auditorium",
+      "image": "https://picsum.photos/seed/Auditorium/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "986ac242-3c98-4669-b9a2-4afb63218a17",
+      "name": "Parking",
+      "image": "https://picsum.photos/seed/Parking/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "af7913cc-dbd6-45de-b924-07fe7b44984c",
+      "name": "Admin",
+      "image": "https://picsum.photos/seed/Admin/80/80"
+    }
+  },
+  {
+    "data": {
+      "source": "13148443-7cbd-4fc7-a1a8-d502d2cfb3f1",
+      "target": "ea8dc780-29fd-464a-83b5-26aaa46290d5",
+      "distance": 9,
+      "time": 6,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "ea8dc780-29fd-464a-83b5-26aaa46290d5",
+      "target": "ee6f6269-85b3-4fbb-a1ae-f6548d0f134d",
+      "distance": 10,
+      "time": 4,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "ee6f6269-85b3-4fbb-a1ae-f6548d0f134d",
+      "target": "eb251db9-da8c-4765-8c34-e6c1757bf7aa",
+      "distance": 10,
+      "time": 1,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "eb251db9-da8c-4765-8c34-e6c1757bf7aa",
+      "target": "1614e8d3-e148-4f8c-8447-6396785c6c0f",
+      "distance": 4,
+      "time": 5,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "1614e8d3-e148-4f8c-8447-6396785c6c0f",
+      "target": "b65ff62e-7117-485a-9e30-0d62144e41ec",
+      "distance": 5,
+      "time": 10,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "b65ff62e-7117-485a-9e30-0d62144e41ec",
+      "target": "7019da89-7c32-4d27-b37d-3f56e6a80026",
+      "distance": 2,
+      "time": 6,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "7019da89-7c32-4d27-b37d-3f56e6a80026",
+      "target": "49dafd6f-0637-4296-a22d-d52ce5c0d390",
+      "distance": 7,
+      "time": 5,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "49dafd6f-0637-4296-a22d-d52ce5c0d390",
+      "target": "986ac242-3c98-4669-b9a2-4afb63218a17",
+      "distance": 8,
+      "time": 4,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "986ac242-3c98-4669-b9a2-4afb63218a17",
+      "target": "af7913cc-dbd6-45de-b924-07fe7b44984c",
+      "distance": 2,
+      "time": 5,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "af7913cc-dbd6-45de-b924-07fe7b44984c",
+      "target": "13148443-7cbd-4fc7-a1a8-d502d2cfb3f1",
+      "distance": 7,
+      "time": 2,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "ee6f6269-85b3-4fbb-a1ae-f6548d0f134d",
+      "target": "7019da89-7c32-4d27-b37d-3f56e6a80026",
+      "distance": 3,
+      "time": 9,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "1614e8d3-e148-4f8c-8447-6396785c6c0f",
+      "target": "af7913cc-dbd6-45de-b924-07fe7b44984c",
+      "distance": 7,
+      "time": 5,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "13148443-7cbd-4fc7-a1a8-d502d2cfb3f1",
+      "target": "af7913cc-dbd6-45de-b924-07fe7b44984c",
+      "distance": 7,
+      "time": 1,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "ee6f6269-85b3-4fbb-a1ae-f6548d0f134d",
+      "target": "b65ff62e-7117-485a-9e30-0d62144e41ec",
+      "distance": 6,
+      "time": 6,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "13148443-7cbd-4fc7-a1a8-d502d2cfb3f1",
+      "target": "ea8dc780-29fd-464a-83b5-26aaa46290d5",
+      "distance": 10,
+      "time": 7,
+      "isBlocked": false
+    }
+  }
+]

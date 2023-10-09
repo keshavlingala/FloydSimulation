@@ -8,14 +8,15 @@ export const styles = [
       'font-weight': 'bold',
       'text-outline-color': '#ffc107',
       'font-size': '0.9em',
-      'width': nodeSize,
-      'height': nodeSize,
+      // 'width': nodeSize,
+      // 'height': nodeSize,
       'text-valign': 'top',
       'text-halign': 'center',
     }
   }, {
     selector: 'node:selected', style: {
-      'border-width': 5, 'border-color': '#ffc107',
+      'border-width': 5,
+      'border-color': '#ffc107',
     }
   }, {
     selector: 'edge', style: {
@@ -24,7 +25,7 @@ export const styles = [
       'target-arrow-shape': 'triangle',
       'curve-style': 'bezier',
       'label': 'data(distance)',
-      'width': 8,
+      'width': 2,
       'loop-direction': '90deg',
       'loop-sweep': '-45deg',
     }

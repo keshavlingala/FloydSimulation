@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, QueryList, ViewChildren} from '@angular/core';
 import cytoscape, {Core, NodeCollection, Singular} from 'cytoscape';
 import {FormControl, FormGroup} from "@angular/forms";
 import {MatSnackBar} from "@angular/material/snack-bar";
@@ -7,6 +7,8 @@ import FloydWarshallAlgorithm from "../FloydWarshallAlgorithm";
 import {MatDialog} from "@angular/material/dialog";
 import {EdgeDialogComponent} from "../edge-dialog.component";
 import {nodeSize, styles} from "../constants";
+import {ChartConfiguration} from "chart.js";
+import {BaseChartDirective} from "ng2-charts";
 
 
 @Component({
@@ -59,11 +61,34 @@ export class HomeComponent implements OnInit {
     {
       name: 'CSUF',
       id: 'csuf.json',
+    },
+    {
+      name: 'New Map',
+      id: 'new_map.json'
+    },
+    {
+      name: 'Jeans',
+      id: 'random_genes.json'
+    },
+    {
+      name: 'Themed Map',
+      id: 'new_themed_map.json'
+    },
+    {
+      name: 'Fantasy Map',
+      id: 'new_fantasy_map.json'
     }
   ]
+  floydInstances: { distance?: FloydWarshallAlgorithm, time: FloydWarshallAlgorithm }
+  // Charts
+  public lineChartData: ChartConfiguration['data'];
+  public scatterPlotData: ChartConfiguration['data'];
+  @ViewChildren(BaseChartDirective) charts: QueryList<BaseChartDirective>;
 
   constructor(private snack: MatSnackBar,
               private dialog: MatDialog) {
+    // @ts-ignore
+    window.home = this
   }
 
   get isEdge() {
@@ -84,6 +109,10 @@ export class HomeComponent implements OnInit {
     return this.cy.getElementById(startId).data()[param][endId].shortestUnit
   }
 
+  private static generateNumber(i: number): number {
+    return Math.floor(Math.random() * (i < 2 ? 100 : 1000) + 1);
+  }
+
   ngOnInit() {
     // @ts-ignore
     window.cytoscape = cytoscape({
@@ -95,8 +124,8 @@ export class HomeComponent implements OnInit {
       layout: this.layout,
       // @ts-ignore
       style: this.styles,
-      minZoom: 0.5,
-      maxZoom: 3,
+      // minZoom: 0.5,
+      // maxZoom: 3,
       panningEnabled: true,
     })
     // @ts-ignore
@@ -120,7 +149,7 @@ export class HomeComponent implements OnInit {
           this.edgeCreation.source = ''
         })
       } else {
-        if(this.edgeCreation.source === evt.target.id()) {
+        if (this.edgeCreation.source === evt.target.id()) {
           this.snack.open('Cannot Add Edge to Same Node', 'OK', {duration: 3000})
           this.edgeCreation.source = ''
           return
@@ -164,6 +193,7 @@ export class HomeComponent implements OnInit {
       console.log(newMap)
       if (newMap.endsWith('.json')) {
         import ('../../assets/places/' + newMap).then((data) => {
+          this.resetPath(true)
           this.cy.elements().remove()
           this.cy.add(data.default)
           this.resetLayout()
@@ -171,15 +201,11 @@ export class HomeComponent implements OnInit {
           this.recompute()
         })
 
-      }else{
-      //   API Request and get Data
+      } else {
+        //   API Request and get Data
         this.snack.open('Not Yet Implemented', 'OK', {duration: 3000})
       }
     })
-  }
-
-  add(value: string) {
-
   }
 
   addNewNode() {
@@ -189,7 +215,7 @@ export class HomeComponent implements OnInit {
     this.cy.add({
       data: {
         // id: will be generated automatically
-        image: `https://picsum.photos/seed/${newNodeName.replace(' ','')}/${nodeSize}/${nodeSize}`,
+        image: `https://picsum.photos/seed/${newNodeName.replace(' ', '')}/${nodeSize}/${nodeSize}`,
         name: newNodeName,
       }
     })
@@ -233,6 +259,7 @@ export class HomeComponent implements OnInit {
 
   resetPath(clear = true) {
     this.cy.edges().forEach((ele) => {
+      if (clear) ele.data('isBlocked', false)
       if (ele.data('isBlocked')) return
       ele.style({
         'line-color': '#ffc107',
@@ -243,7 +270,7 @@ export class HomeComponent implements OnInit {
       this.formGroup.get('start').setValue('')
       this.formGroup.get('end').setValue('')
     }
-
+    this.recompute()
   }
 
   toggleBlock() {
@@ -281,7 +308,12 @@ export class HomeComponent implements OnInit {
     let start = this.cy.getElementById(startId).data()
     if (startId == endId) return '0'
     if (start[this.form('param')][endId] === undefined) return 'INF'
-    return start[this.form('param')][endId].shortestUnit
+    try {
+      return start[this.form('param')][endId].shortestUnit
+    } catch (e) {
+      console.log(e)
+      return 'INF'
+    }
   }
 
   form(controlName: string) {
@@ -329,14 +361,19 @@ export class HomeComponent implements OnInit {
     this.formGroup.get('map')?.setValue(this.form('zipcode'))
   }
 
+  get getLabels() {
+    return this.nodes.map(ele => ele.data().name)
+  }
+
   private recompute() {
     this.nodes = this.cy.nodes()
-    const floydDist = new FloydWarshallAlgorithm(this.cy.edges(), this.cy.nodes(), 'distance')
-    const floydTime = new FloydWarshallAlgorithm(this.cy.edges(), this.cy.nodes(), 'time')
-
+    this.floydInstances = {
+      distance: new FloydWarshallAlgorithm(this.cy.edges(), this.cy.nodes(), 'distance'),
+      time: new FloydWarshallAlgorithm(this.cy.edges(), this.cy.nodes(), 'time')
+    }
     this.nodes.forEach(source => {
-      const resDist = floydDist.computeNodePaths(source.id())
-      const resTime = floydTime.computeNodePaths(source.id())
+      const resDist = this.floydInstances.distance.computeNodePaths(source.id())
+      const resTime = this.floydInstances.time.computeNodePaths(source.id())
       const distanceData: { [key: string]: any } = {}
       const timeData: { [key: string]: any } = {}
       resDist.forEach((ele, idx) => {
@@ -350,5 +387,50 @@ export class HomeComponent implements OnInit {
       source.data('distance', distanceData)
       source.data('time', timeData)
     })
+    let data = this.cy.nodes().map(ele => ele.data())
+    console.log(data)
+    this.lineChartData = {
+      labels: data.map(d => d.name),
+      datasets: data.map(d => {
+        return {
+          data: data.map((ele: any) => {
+            if (d.id == ele.id) return 0
+            if (d.distance[ele.id] === undefined) return Infinity
+            return d.distance[ele.id].shortestUnit
+          }),
+          label: d.name,
+          fill: 'origin',
+        }
+      })
+    }
+    let matrix = this.floydInstances.distance.dist
+
+    this.scatterPlotData = {
+      labels: [],
+      //  @ts-ignore
+      datasets: matrix.map((row, idx) => {
+        return {
+          data: row.map((ele, idx2) => {
+            if (idx == idx2) return 0
+            if (ele === Infinity) return 0
+            return {
+              x: idx,
+              y: idx2,
+              r: ele,
+            }
+          }),
+          label: data[idx].name,
+          fill: 'origin',
+        }
+      })
+
+    }
+    setTimeout(() => {
+      this.charts.forEach((ele) => {
+        ele.chart.update()
+      })
+    }, 500)
+
   }
+
 }

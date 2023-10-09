@@ -57,25 +57,35 @@ h1, h2, h3, h4, h5, h6 {
 .colored {
   color: #4CAF50;
 }
-.row {
+
+.f-row {
   display: flex;
   flex-direction: row;
   gap: 1em;
   align-items: center;
-  > *{
+
+  > * {
     flex: 1 1 auto;
     //flex:1;
   }
 }
 
-.container{
+.container {
   margin-left: 1vw;
   margin-right: 1vw;
   margin-top: 2vh;
 }
-.flex-fill{
+
+.flex-fill {
   flex: 1 1 auto;
 }
-.select-input{
+
+.select-input {
   padding: 10px;
 }
+
+.mat-mdc-button .mdc-button__label, .mat-mdc-unelevated-button .mdc-button__label, .mat-mdc-raised-button .mdc-button__label, .mat-mdc-outlined-button .mdc-button__label {
+  font-size: 0.8em;
+}
+
+

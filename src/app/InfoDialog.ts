@@ -46,7 +46,7 @@ import {Component} from '@angular/core';
                           Key Features/Functionalities and Instructions
                       </mat-panel-description>
                   </mat-expansion-panel-header>
-                  <div class="row">
+                  <div class="f-row">
                       <button mat-stroked-button color="primary" (click)="showData('button1')"><em>Steps to Find
                           Shortest Path</em></button>
                       <button mat-stroked-button color="warn" (click)="showData('button2')"><em>Block Functionality</em>
