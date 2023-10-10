@@ -25,6 +25,7 @@ import {InfoDialog} from "./InfoDialog";
 import {MatExpansionModule} from '@angular/material/expansion';
 import { NgChartsModule } from 'ng2-charts';
 import {MatTabsModule} from "@angular/material/tabs";
+import {MatTooltipModule} from "@angular/material/tooltip";
 
 @NgModule({
   declarations: [
@@ -56,6 +57,7 @@ import {MatTabsModule} from "@angular/material/tabs";
     MatExpansionModule,
     NgChartsModule,
     MatTabsModule,
+    MatTooltipModule,
   ],
   providers: [],
   bootstrap: [AppComponent]
