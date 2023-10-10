@@ -6,10 +6,9 @@ import place from '../../assets/places/generic.json'
 import FloydWarshallAlgorithm from "../FloydWarshallAlgorithm";
 import {MatDialog} from "@angular/material/dialog";
 import {EdgeDialogComponent} from "../edge-dialog.component";
-import {nodeSize, styles} from "../constants";
+import {layout, nodeSize, styles} from "../constants";
 import {ChartConfiguration} from "chart.js";
 import {BaseChartDirective} from "ng2-charts";
-
 
 @Component({
   selector: 'app-home', templateUrl: './home.component.html', styleUrls: ['./home.component.scss']
@@ -25,25 +24,7 @@ export class HomeComponent implements OnInit {
   edgeCreation = {
     source: '', target: '',
   }
-  layout = {
-    name: 'cose',
-    idealEdgeLength: 100,
-    nodeOverlap: 20,
-    refresh: 20,
-    fit: true,
-    padding: 40,
-    randomize: true,
-    componentSpacing: 100,
-    nodeRepulsion: 400000,
-    edgeElasticity: 100,
-    nestingFactor: 5,
-    // gravity: 50,
-    // numIter: 1000,
-    initialTemp: 200,
-    // coolingFactor: 0.95,
-    minTemp: 0.9,
-    animate: true,
-  }
+
   formGroup: FormGroup = new FormGroup({
     newNodeName: new FormControl(''),
     start: new FormControl(''),
@@ -65,10 +46,6 @@ export class HomeComponent implements OnInit {
     {
       name: 'New Map',
       id: 'new_map.json'
-    },
-    {
-      name: 'Jeans',
-      id: 'random_genes.json'
     },
     {
       name: 'Themed Map',
@@ -109,6 +86,10 @@ export class HomeComponent implements OnInit {
     return this.cy.getElementById(startId).data()[param][endId].shortestUnit
   }
 
+  get getLabels() {
+    return this.nodes.map(ele => ele.data().name)
+  }
+
   private static generateNumber(i: number): number {
     return Math.floor(Math.random() * (i < 2 ? 100 : 1000) + 1);
   }
@@ -121,7 +102,7 @@ export class HomeComponent implements OnInit {
 
       elements: this.elements,
       // @ts-ignore
-      layout: this.layout,
+      layout: layout,
       // @ts-ignore
       style: this.styles,
       minZoom: 0.5,
@@ -238,7 +219,7 @@ export class HomeComponent implements OnInit {
   }
 
   resetLayout() {
-    this.cy.layout(this.layout).run()
+    this.cy.layout(layout).run()
   }
 
   getShortestPath() {
@@ -363,10 +344,6 @@ export class HomeComponent implements OnInit {
     this.formGroup.get('map')?.setValue(this.form('zipcode'))
   }
 
-  get getLabels() {
-    return this.nodes.map(ele => ele.data().name)
-  }
-
   private recompute() {
     this.nodes = this.cy.nodes()
     console.log('Recomputing')
@@ -426,7 +403,6 @@ export class HomeComponent implements OnInit {
           fill: 'origin',
         }
       })
-
     }
     setTimeout(() => {
       this.charts.forEach((ele) => {

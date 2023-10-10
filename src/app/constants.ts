@@ -30,3 +30,24 @@ export const styles = [
       'loop-sweep': '-45deg',
     }
   }]
+
+export const layout = {
+  name: 'cose',
+  idealEdgeLength: 100,
+  nodeOverlap: 20,
+  refresh: 20,
+  fit: true,
+  padding: 40,
+  randomize: false,
+  componentSpacing: 100,
+  nodeRepulsion: 400000,
+  edgeElasticity: 100,
+  nestingFactor: 5,
+  gravity: 50,
+  numIter: 1000,
+  initialTemp: 200,
+  // coolingFactor: 0.95,
+  minTemp: 0.9,
+  animate: true,
+
+}
