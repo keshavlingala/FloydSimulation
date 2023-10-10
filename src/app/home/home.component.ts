@@ -124,8 +124,8 @@ export class HomeComponent implements OnInit {
       layout: this.layout,
       // @ts-ignore
       style: this.styles,
-      // minZoom: 0.5,
-      // maxZoom: 3,
+      minZoom: 0.5,
+      maxZoom: 3,
       panningEnabled: true,
     })
     // @ts-ignore
@@ -229,10 +229,12 @@ export class HomeComponent implements OnInit {
         this.cy.remove('#' + ele.id)
       })
       this.elementData = null
+      this.recompute()
       return
     }
     this.cy.remove('#' + this.elementData.id)
     this.elementData = null
+    this.recompute()
   }
 
   resetLayout() {
@@ -340,7 +342,7 @@ export class HomeComponent implements OnInit {
             target: ele.data.target,
             distance: ele.data.distance,
             time: ele.data.time,
-            isBlocked: ele.data.isBlocked,
+            isBlocked: false,
           }
         }
       }
@@ -367,6 +369,7 @@ export class HomeComponent implements OnInit {
 
   private recompute() {
     this.nodes = this.cy.nodes()
+    console.log('Recomputing')
     this.floydInstances = {
       distance: new FloydWarshallAlgorithm(this.cy.edges(), this.cy.nodes(), 'distance'),
       time: new FloydWarshallAlgorithm(this.cy.edges(), this.cy.nodes(), 'time')

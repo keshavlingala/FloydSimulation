@@ -93,7 +93,7 @@
         type="line"
       ></canvas>
     </mat-tab>
-    <mat-tab label="Bar Chart">
+    <mat-tab label="Bubble Chart">
       <canvas
         baseChart
         class="chart"
@@ -102,26 +102,26 @@
       ></canvas>
     </mat-tab>
     <mat-tab label="Dist Matrix">
-      <table class="table table-bordered">
-        <thead class="thead-dark">
-        <tr>
-          <th scope="col" class="bg-black text-white">-</th>
-          <th scope="col" *ngFor="let node of getLabels" class="bg-black text-white">
-            {{node}}
-          </th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr *ngFor="let row of floydInstances.distance.dist; let i=index">
-          <th scope="row" class="bg-dark text-white">{{getLabels[i]}}</th>
-          <td *ngFor="let cell of row" class="cell">
-            {{ cell }}
-          </td>
-        </tr>
-        </tbody>
-      </table>
-
-
+      <div class="table-wrapper p-3 text-center">
+        <table class="table table-bordered shadow-lg">
+          <thead class="thead-dark">
+          <tr>
+            <th scope="col" class="bg-black text-white">-</th>
+            <th scope="col" *ngFor="let node of getLabels" class="bg-black text-white">
+              {{node}}
+            </th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let row of floydInstances.distance.dist; let i=index">
+            <th scope="row" class="bg-dark text-white">{{getLabels[i]}}</th>
+            <td *ngFor="let cell of row" class="cell">
+              {{ cell }}
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
     </mat-tab>
   </mat-tab-group>
 </div>
