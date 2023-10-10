@@ -54,6 +54,18 @@ export class HomeComponent implements OnInit {
     {
       name: 'Fantasy Map',
       id: 'new_fantasy_map.json'
+    },
+    {
+      name:'Southern California',
+      id: 'Los_Angeles.json'
+    },
+    {
+      name: 'DisneyLand Entrance Map',
+      id: 'DisneyLand_Entrance_Map.json'
+    },
+    {
+      name: 'Hiking Parks Maps',
+      id: 'HikingParks.json'
     }
   ]
   floydInstances: { distance?: FloydWarshallAlgorithm, time: FloydWarshallAlgorithm }
