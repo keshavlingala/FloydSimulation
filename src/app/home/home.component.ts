@@ -61,11 +61,15 @@ export class HomeComponent implements OnInit {
     },
     {
       name: 'DisneyLand Entrance Map',
-      id: 'DisneyLand_Entrance_Map.json'
+      id: 'DisneyLand_Entrancce_Map.json'
     },
     {
       name: 'Hiking Parks Maps',
       id: 'HikingParks.json'
+    },
+    {
+      name: 'Route60',
+      id : 'Route60.json'
     }
   ]
   floydInstances: { distance?: FloydWarshallAlgorithm, time: FloydWarshallAlgorithm }
