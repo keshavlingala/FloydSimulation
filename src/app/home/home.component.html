@@ -13,7 +13,7 @@
         </mat-form-field>
         <mat-form-field appearance="outline">
           <mat-label>Select End</mat-label>
-          <mat-select formControlName="end" placeholder="Source">
+          <mat-select formControlName="end" placeholder="Destination">
             <mat-option *ngFor="let node of nodes" [value]="node.id()">
               {{node.data().name}} <span *ngIf="getDistanceHere(node.id())"
                                          class="colored">({{getDistanceHere(node.id())}})</span>

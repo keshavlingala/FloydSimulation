@@ -190,6 +190,12 @@ export class HomeComponent implements OnInit {
       console.log(newMap)
       if (newMap.endsWith('.json')) {
         import ('../../assets/places/' + newMap).then((data) => {
+          // data.map(d=>{
+          //   return {
+          //     ...d,
+          //
+          //   }
+          // })
           this.resetPath(true)
           this.cy.elements().remove()
           this.cy.add(data.default)
