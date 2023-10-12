@@ -12,9 +12,12 @@ $FloydApp-theme: mat.define-light-theme((
     primary: $FloydApp-primary,
     accent: $FloydApp-accent,
     warn: $FloydApp-warn,
-  )
+  ),
+  typography: mat.define-typography-config(),
+  density: 0,
 ));
 @include mat.all-component-themes($FloydApp-theme);
+
 html, body {
   height: 100%;
 }
@@ -23,7 +26,6 @@ body {
   margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
 }
-
 
 .red {
   background-color: red;
@@ -82,10 +84,6 @@ h1, h2, h3, h4, h5, h6 {
 
 .select-input {
   padding: 10px;
-}
-
-.mat-mdc-button .mdc-button__label, .mat-mdc-unelevated-button .mdc-button__label, .mat-mdc-raised-button .mdc-button__label, .mat-mdc-outlined-button .mdc-button__label {
-  font-size: 0.8em;
 }
 
 

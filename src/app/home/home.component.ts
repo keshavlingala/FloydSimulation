@@ -9,6 +9,7 @@ import {EdgeDialogComponent} from "../edge-dialog.component";
 import {layout, nodeSize, styles} from "../constants";
 import {ChartConfiguration} from "chart.js";
 import {BaseChartDirective} from "ng2-charts";
+import {HttpClient} from "@angular/common/http";
 
 @Component({
   selector: 'app-home', templateUrl: './home.component.html', styleUrls: ['./home.component.scss']
@@ -40,6 +41,10 @@ export class HomeComponent implements OnInit {
       id: 'generic.json',
     },
     {
+      name: 'Temp',
+      id: 'temp.json'
+    },
+    {
       name: 'CSUF',
       id: 'csuf.json',
     },
@@ -56,7 +61,7 @@ export class HomeComponent implements OnInit {
       id: 'new_fantasy_map.json'
     },
     {
-      name:'Southern California',
+      name: 'Southern California',
       id: 'Los_Angeles.json'
     },
     {
@@ -69,7 +74,7 @@ export class HomeComponent implements OnInit {
     },
     {
       name: 'Route60',
-      id : 'Route60.json'
+      id: 'Route60.json'
     }
   ]
   floydInstances: { distance?: FloydWarshallAlgorithm, time: FloydWarshallAlgorithm }
@@ -79,6 +84,7 @@ export class HomeComponent implements OnInit {
   @ViewChildren(BaseChartDirective) charts: QueryList<BaseChartDirective>;
 
   constructor(private snack: MatSnackBar,
+              private http: HttpClient,
               private dialog: MatDialog) {
     // @ts-ignore
     window.home = this
@@ -190,12 +196,6 @@ export class HomeComponent implements OnInit {
       console.log(newMap)
       if (newMap.endsWith('.json')) {
         import ('../../assets/places/' + newMap).then((data) => {
-          // data.map(d=>{
-          //   return {
-          //     ...d,
-          //
-          //   }
-          // })
           this.resetPath(true)
           this.cy.elements().remove()
           this.cy.add(data.default)
@@ -205,8 +205,30 @@ export class HomeComponent implements OnInit {
         })
 
       } else {
-        //   API Request and get Data
-        this.snack.open('Not Yet Implemented', 'OK', {duration: 3000})
+        this.http.get("https://api.zippopotam.us/us/" + this.form('zipcode'))
+          .subscribe({
+            next: (data: any) => {
+              console.log(data)
+              let place = data.places[0]["place name"] || "Los Angeles"
+              this.snack.open(`Loading Map for ${place}`, 'OK', {duration: 3000})
+              this.http.get("http://127.0.0.1:5000/process_address?address="+encodeURIComponent(place))
+                .subscribe({
+                  next: (data: any) => {
+                    console.log(data)
+                    this.resetPath(true)
+                    this.cy.elements().remove()
+                    this.cy.add(data)
+                    this.resetLayout()
+                    this.nodes = this.cy.nodes()
+                    this.recompute()
+                  }
+                })
+            },
+            error: (err) => {
+              console.log(err)
+              this.snack.open('Invalid ZipCode', 'OK', {duration: 3000})
+            }
+          })
       }
     })
   }
@@ -434,4 +456,11 @@ export class HomeComponent implements OnInit {
 
   }
 
+  getToolTip(endId: string) {
+    let value = this.getDistanceHere(endId)
+    if (value === false) return 'Select Start Node to Compute Distance'
+    let start = this.cy.getElementById(this.form('start')).data().name
+    let end = this.cy.getElementById(endId).data().name
+    return `${this.form('param')} from ${start} to ${end} is ${value}`
+  }
 }

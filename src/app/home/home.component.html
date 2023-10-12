@@ -1,9 +1,9 @@
 <div class="home-module">
   <div class="left" [formGroup]="formGroup">
     <div class="form">
-      <h6>Shortest Path Calculator</h6>
-      <h6 *ngIf="formGroup.get('start').value && formGroup.get('end').value" class="colored">Shortest {{form('param')}}
-        is {{getShortestUnit}}</h6>
+      <h5>Shortest Path Calculator</h5>
+      <h5 *ngIf="formGroup.get('start').value && formGroup.get('end').value" class="colored">Shortest {{form('param')}}
+        is {{getShortestUnit}}</h5>
       <div class="f-row">
         <mat-form-field appearance="outline">
           <mat-label>Select Start</mat-label>
@@ -14,7 +14,7 @@
         <mat-form-field appearance="outline">
           <mat-label>Select End</mat-label>
           <mat-select formControlName="end" placeholder="Destination">
-            <mat-option *ngFor="let node of nodes" [value]="node.id()">
+            <mat-option [matTooltip]="getToolTip(node.id())" matTooltipPosition="after" *ngFor="let node of nodes" [value]="node.id()">
               {{node.data().name}} <span *ngIf="getDistanceHere(node.id())"
                                          class="colored">({{getDistanceHere(node.id())}})</span>
             </mat-option>
@@ -29,14 +29,14 @@
         </mat-select>
       </mat-form-field>
       <div class="f-row">
-        <button mat-raised-button color="primary" (click)="getShortestPath()">Show Shortest Path</button>
-        <button mat-flat-button color="warn" (click)="resetPath()">Reset Path</button>
+        <button matTooltip="Click to Visualize Path" mat-raised-button color="primary" (click)="getShortestPath()">Visualize</button>
+        <button matTooltip="Reset Start,End Nodes, and Visualized Path" mat-flat-button color="warn" (click)="resetPath()">Reset</button>
       </div>
       <div class="f-row">
-        <button mat-flat-button color="accent" (click)="resetLayout()">Change Layout</button>
+        <button matTooltip="Change The Nodes and Edges Layout" mat-flat-button color="accent" (click)="resetLayout()">Change Layout</button>
       </div>
     </div>
-    <h6>Place Actions</h6>
+    <h5 class="mb-lg-5">Place Actions</h5>
     <div class="f-row">
       <mat-form-field appearance="outline">
         <mat-label>Add new Place</mat-label>
@@ -64,12 +64,12 @@
       <button mat-raised-button color="warn" *ngIf="isEdge"
               (click)="toggleBlock()">{{isBlocked ? 'Remove Block' : 'Add Block'}}</button>
     </div>
-    <h6>Debug Actions</h6>
+    <h5>Debug Actions</h5>
     <div class="f-row">
       <mat-slide-toggle color="accent" formControlName="debugMode">Data Browser</mat-slide-toggle>
     </div>
     <div *ngIf="form('debugMode')&&elementData!!" class="data-browser">
-      <h6>Data Browser</h6>
+      <h5>Data Browser</h5>
       <ngx-json-viewer [json]="elementData" [expanded]="false"></ngx-json-viewer>
     </div>
     <button (click)="exportJSON()" mat-stroked-button color="primary">
