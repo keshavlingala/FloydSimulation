@@ -7,7 +7,7 @@ import FloydWarshallAlgorithm from "../FloydWarshallAlgorithm";
 import {MatDialog} from "@angular/material/dialog";
 import {EdgeDialogComponent} from "../edge-dialog.component";
 import {layout, nodeSize, styles} from "../constants";
-import {ChartConfiguration} from "chart.js";
+import {ChartConfiguration, ChartData, ChartEvent, ChartType} from "chart.js";
 import {BaseChartDirective} from "ng2-charts";
 import {HttpClient} from "@angular/common/http";
 
@@ -84,6 +84,8 @@ export class HomeComponent implements OnInit {
   public lineChartTimeData: ChartConfiguration['data'];
   public scatterPlotDistanceData: ChartConfiguration['data'];
   public scatterPlotTimeData: ChartConfiguration['data'];
+  public barPlotDistanceData: ChartConfiguration['data'];
+  public barPlotTimeData: ChartConfiguration['data'];
   selectedOption: string = 'distance';
   showLabels: boolean = true;
   @ViewChildren(BaseChartDirective) charts: QueryList<BaseChartDirective>;
@@ -449,7 +451,40 @@ export class HomeComponent implements OnInit {
       })
     }
 
-    let dmatrix = this.floydInstances.distance.dist
+    this.barPlotDistanceData = {
+      labels: data.map(d => d.name),
+      datasets: data.map(d => {
+        return {
+          data: data.map((ele: any) => {
+            if (d.id == ele.id) return 0
+            if (d.distance[ele.id] === undefined) return Infinity
+            return d.distance[ele.id].shortestUnit
+          }),
+          label: d.name,
+          fill: 'origin',
+        }
+      })
+
+    }
+
+    this.barPlotTimeData = {
+      labels: data.map(d => d.name),
+      datasets: data.map(d => {
+        return {
+          data: data.map((ele: any) => {
+            if (d.id == ele.id) return 0
+            if (d.time[ele.id] === undefined) return Infinity
+            return d.time[ele.id].shortestUnit
+          }),
+          label: d.name,
+          fill: 'origin',
+        }
+      })
+
+    }
+
+    /*let dmatrix = this.floydInstances.distance.dist
+
     this.scatterPlotDistanceData = {
       labels: [],
       //  @ts-ignore
@@ -489,7 +524,7 @@ export class HomeComponent implements OnInit {
           fill: 'origin',
         }
       })
-    }
+    } */
     setTimeout(() => {
       this.charts.forEach((ele) => {
         ele.chart.update()
@@ -505,4 +540,33 @@ export class HomeComponent implements OnInit {
     let end = this.cy.getElementById(endId).data().name
     return `${this.form('param')} from ${start} to ${end} is ${value}`
   }
+
+  public barChartOptions: ChartConfiguration['options'] = {
+    responsive: true,
+  };
+  
+  public barChartType: ChartType = 'bar';
+
+  // events
+  public chartClicked({
+    event,
+    active,
+  }: {
+    event: ChartEvent;
+    active: object[];
+  }): void {
+    console.log(event, active);
+  }
+
+  public chartHovered({
+    event,
+    active,
+  }: {
+    event: ChartEvent;
+    active: object[];
+  }): void {
+    console.log(event, active);
+  }
+
+
 }
