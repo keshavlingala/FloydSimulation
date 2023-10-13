@@ -1,0 +1,261 @@
+[
+  {
+    "data": {
+      "id": "e3c51b70-7afd-4f6b-9dfd-e4d39f3ce3f7",
+      "name": "Disney LandPark",
+      "image": "https://picsum.photos/seed/DisneyLandPark/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "96732bfc-0abc-48be-a8ef-0ef167bec538",
+      "name": "Main Entry Plaza",
+      "image": "https://picsum.photos/seed/MainEntryPlaza/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "f5c76d9e-3a8a-4339-9669-d4e2b80d6163",
+      "name": "Shuttle Area",
+      "image": "https://picsum.photos/seed/ShuttleArea/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "4b86e1f0-f8de-4ae3-808f-e103efc33ba6",
+      "name": "Mickey and Friends TramStation",
+      "image": "https://picsum.photos/seed/MickeyandFriendsTramStation/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "71504237-28d0-4e82-b58e-42b1cb847b13",
+      "name": "Disney Downtown",
+      "image": "https://picsum.photos/seed/DisneyDowntown/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "e789653b-189d-49e2-967a-6f6c9a87b678",
+      "name": "Coffee Cafe",
+      "image": "https://picsum.photos/seed/CoffeeCafe/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "09741844-8ca9-4d65-8b8f-9f005cdc34e6",
+      "name": "USPostOffice",
+      "image": "https://picsum.photos/seed/USPostOffice/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "af1bdc52-5e6f-4877-8151-410da2d7d00d",
+      "name": "Disney'sParadisePierHotel",
+      "image": "https://picsum.photos/seed/Disney'sParadisePierHotel/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "a430448a-b053-4c22-844e-3bba9f214cde",
+      "name": "MimisCafe",
+      "image": "https://picsum.photos/seed/MimisCafe/80/80"
+    }
+  },
+  {
+    "data": {
+      "id": "daf25d02-bde5-480e-94a0-b430509ece6f",
+      "name": "DisneyParkingLot2",
+      "image": "https://picsum.photos/seed/DisneyParkingLot2/80/80"
+    }
+  },
+  {
+    "data": {
+      "source": "e3c51b70-7afd-4f6b-9dfd-e4d39f3ce3f7",
+      "target": "4b86e1f0-f8de-4ae3-808f-e103efc33ba6",
+      "distance": 2,
+      "time": 0.5,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "f5c76d9e-3a8a-4339-9669-d4e2b80d6163",
+      "target": "e3c51b70-7afd-4f6b-9dfd-e4d39f3ce3f7",
+      "distance": 2.5,
+      "time": 1,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "e789653b-189d-49e2-967a-6f6c9a87b678",
+      "target": "e3c51b70-7afd-4f6b-9dfd-e4d39f3ce3f7",
+      "distance": 6,
+      "time": 3,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "f5c76d9e-3a8a-4339-9669-d4e2b80d6163",
+      "target": "e789653b-189d-49e2-967a-6f6c9a87b678",
+      "distance": 8,
+      "time": 3,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "a430448a-b053-4c22-844e-3bba9f214cde",
+      "target": "f5c76d9e-3a8a-4339-9669-d4e2b80d6163",
+      "distance": 4,
+      "time": 2,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "96732bfc-0abc-48be-a8ef-0ef167bec538",
+      "target": "a430448a-b053-4c22-844e-3bba9f214cde",
+      "distance": 5,
+      "time": 2,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "4b86e1f0-f8de-4ae3-808f-e103efc33ba6",
+      "target": "96732bfc-0abc-48be-a8ef-0ef167bec538",
+      "distance": 3,
+      "time": 1,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "f5c76d9e-3a8a-4339-9669-d4e2b80d6163",
+      "target": "96732bfc-0abc-48be-a8ef-0ef167bec538",
+      "distance": 6,
+      "time": 4,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "daf25d02-bde5-480e-94a0-b430509ece6f",
+      "target": "e3c51b70-7afd-4f6b-9dfd-e4d39f3ce3f7",
+      "distance": 8,
+      "time": 3,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "e3c51b70-7afd-4f6b-9dfd-e4d39f3ce3f7",
+      "target": "af1bdc52-5e6f-4877-8151-410da2d7d00d",
+      "distance": 12,
+      "time": 5,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "af1bdc52-5e6f-4877-8151-410da2d7d00d",
+      "target": "daf25d02-bde5-480e-94a0-b430509ece6f",
+      "distance": 7,
+      "time": 4,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "af1bdc52-5e6f-4877-8151-410da2d7d00d",
+      "target": "09741844-8ca9-4d65-8b8f-9f005cdc34e6",
+      "distance": 14,
+      "time": 7,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "09741844-8ca9-4d65-8b8f-9f005cdc34e6",
+      "target": "daf25d02-bde5-480e-94a0-b430509ece6f",
+      "distance": 3,
+      "time": 2,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "71504237-28d0-4e82-b58e-42b1cb847b13",
+      "target": "e3c51b70-7afd-4f6b-9dfd-e4d39f3ce3f7",
+      "distance": 9,
+      "time": 8,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "af1bdc52-5e6f-4877-8151-410da2d7d00d",
+      "target": "71504237-28d0-4e82-b58e-42b1cb847b13",
+      "distance": 7,
+      "time": 6,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "4b86e1f0-f8de-4ae3-808f-e103efc33ba6",
+      "target": "af1bdc52-5e6f-4877-8151-410da2d7d00d",
+      "distance": 15,
+      "time": 9,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "96732bfc-0abc-48be-a8ef-0ef167bec538",
+      "target": "71504237-28d0-4e82-b58e-42b1cb847b13",
+      "distance": 8,
+      "time": 4,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "71504237-28d0-4e82-b58e-42b1cb847b13",
+      "target": "f5c76d9e-3a8a-4339-9669-d4e2b80d6163",
+      "distance": 9,
+      "time": 7,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "e789653b-189d-49e2-967a-6f6c9a87b678",
+      "target": "daf25d02-bde5-480e-94a0-b430509ece6f",
+      "distance": 8,
+      "time": 6,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "daf25d02-bde5-480e-94a0-b430509ece6f",
+      "target": "4b86e1f0-f8de-4ae3-808f-e103efc33ba6",
+      "distance": 9,
+      "time": 3,
+      "isBlocked": false
+    }
+  },
+  {
+    "data": {
+      "source": "09741844-8ca9-4d65-8b8f-9f005cdc34e6",
+      "target": "e3c51b70-7afd-4f6b-9dfd-e4d39f3ce3f7",
+      "distance": 7,
+      "time": 4,
+      "isBlocked": false
+    }
+  }
+]

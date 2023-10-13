@@ -1,4 +1,4 @@
-export const nodeSize = 80
+export const nodeSize = 100
 export const styles = [
   {
     selector: 'node', style: {
@@ -8,8 +8,8 @@ export const styles = [
       'font-weight': 'bold',
       'text-outline-color': '#ffc107',
       'font-size': '0.9em',
-      // 'width': nodeSize,
-      // 'height': nodeSize,
+      'width': nodeSize,
+      'height': nodeSize,
       'text-valign': 'top',
       'text-halign': 'center',
     }
@@ -25,7 +25,7 @@ export const styles = [
       'target-arrow-shape': 'triangle',
       'curve-style': 'bezier',
       'label': 'data(distance)',
-      'width': 2,
+      'width': 8,
       'loop-direction': '90deg',
       'loop-sweep': '-45deg',
     }
