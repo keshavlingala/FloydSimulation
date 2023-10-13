@@ -35,8 +35,9 @@ import {Component} from '@angular/core';
                   <li>1.Double click on a source node(the node you wanted to have as source)</li>
                   <li>2.Double Click on Destination node and you will be able to add weights(Distance/Time)</li>
                   <li>3.Click on Ok. The map is then adjusted with all the data dynamically.</li>
-
+                  
               </mat-expansion-panel>
+              
               <mat-expansion-panel>
                   <mat-expansion-panel-header>
                       <mat-panel-title>
@@ -47,10 +48,10 @@ import {Component} from '@angular/core';
                       </mat-panel-description>
                   </mat-expansion-panel-header>
                   <div class="f-row">
-                      <button mat-stroked-button color="primary" (click)="showData('button1')"><em>Visualize</em></button>
-                      <button mat-stroked-button color="warn" (click)="showData('button2')"><em>Block Functionality</em>
+                      <button matTooltip="Visualize Shortest Path" mat-stroked-button color="primary" (click)="showData('button1')"><em>Visualize</em></button>
+                      <button matTooltip="Block a path" mat-stroked-button color="warn" (click)="showData('button2')"><em>Block Functionality</em>
                       </button>
-                      <button mat-stroked-button color="accent" (click)="showData('button3')"><em>Change Location</em>
+                      <button matTooltip="Change your map" mat-stroked-button color="accent" (click)="showData('button3')"><em>Change Location</em>
                       </button>
                   </div>
                   <div *ngIf="showButton1Data">
@@ -72,11 +73,45 @@ import {Component} from '@angular/core';
 
                   </div>
                   <div *ngIf="showButton3Data">
-                      <h3><strong>Verify other Locations</strong></h3>
-                      <li>1.You can change the map with zip code of the area.</li>
-                      <li>2.Enter the zipcode of the desired location</li>
-                      <li>3.All the places listed under that location are shown on the map</li>
+                      <h3><strong>Verify other Locations/ How to Export your Map</strong></h3>
+                      <li>1.Make use of the Select Map dropdown. This consists list of various maps and a zipcode search</li>
+                      <li>2.Enter the area zipcode to load the map if you want to search other city maps.</li>
+                      <li>3. Hit Enter for the map to load.</li>
+                      <li>4.Export JSON button is provided to download the current or changed map.</li>
                   </div>
+
+              </mat-expansion-panel>
+
+              <mat-expansion-panel>
+
+                  <mat-expansion-panel-header>
+                      <mat-panel-title>
+                          View all the Details/Actions of Floyd Warshall Algorithm 
+                      </mat-panel-title>
+                      <mat-panel-description>
+                          Step by Step path directions and elemental details of the Floyd Warshall Algorithm
+                      </mat-panel-description>
+                  </mat-expansion-panel-header>
+                  <li>1.Turn on the Data Browser Toggle Button.</li>
+                  <li>2.If you want to view the details of elements just click on the elements(nodes/edges)</li>
+                  <li>3.When the shortest past is visualized, the details of all the elements and the paths are diplayed.</li>
+                  <li> Note: This data browser shows all the details of the Elements or Actions selected.</li>
+
+              </mat-expansion-panel>
+              <mat-expansion-panel>
+
+                  <mat-expansion-panel-header>
+                      <mat-panel-title>
+                          View the Charts 
+                      </mat-panel-title>
+                      <mat-panel-description>
+                          Distance/Time charts between the places on Map.
+                      </mat-panel-description>
+                  </mat-expansion-panel-header>
+                  <li>1.The Charts section has Line,Bar and Distance/Time Matrix charts.</li>
+                  <li>2.Each place is colored and represents it on the chart</li>
+                  <li>3.Hover the cursor over the charts to view the details of the constraints.</li>
+                  <li>4.Change the criteria(Distance/Time) using the dropdown upon your interest.</li>
 
               </mat-expansion-panel>
           </mat-accordion>
