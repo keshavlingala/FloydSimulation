@@ -7,12 +7,13 @@ import FloydWarshallAlgorithm from "../FloydWarshallAlgorithm";
 import {MatDialog} from "@angular/material/dialog";
 import {EdgeDialogComponent} from "../edge-dialog.component";
 import {layout, nodeSize, styles} from "../constants";
-import {ChartConfiguration} from "chart.js";
+import {ChartConfiguration, ChartData, ChartEvent, ChartType} from "chart.js";
 import {BaseChartDirective} from "ng2-charts";
 import {HttpClient} from "@angular/common/http";
 
+
 @Component({
-  selector: 'app-home', templateUrl: './home.component.html', styleUrls: ['./home.component.scss']
+  selector: 'app-home', templateUrl: './home.component.html', styleUrls: ['./home.component.scss'], 
 })
 export class HomeComponent implements OnInit {
   elements = [
@@ -79,8 +80,14 @@ export class HomeComponent implements OnInit {
   ]
   floydInstances: { distance?: FloydWarshallAlgorithm, time: FloydWarshallAlgorithm }
   // Charts
-  public lineChartData: ChartConfiguration['data'];
-  public scatterPlotData: ChartConfiguration['data'];
+  public lineChartDistanceData: ChartConfiguration['data'];
+  public lineChartTimeData: ChartConfiguration['data'];
+  public scatterPlotDistanceData: ChartConfiguration['data'];
+  public scatterPlotTimeData: ChartConfiguration['data'];
+  public barPlotDistanceData: ChartConfiguration['data'];
+  public barPlotTimeData: ChartConfiguration['data'];
+  selectedOption: string = 'distance';
+  showLabels: boolean = true;
   @ViewChildren(BaseChartDirective) charts: QueryList<BaseChartDirective>;
 
   constructor(private snack: MatSnackBar,
@@ -413,7 +420,9 @@ export class HomeComponent implements OnInit {
     })
     let data = this.cy.nodes().map(ele => ele.data())
     console.log(data)
-    this.lineChartData = {
+
+    
+    this.lineChartDistanceData = {
       labels: data.map(d => d.name),
       datasets: data.map(d => {
         return {
@@ -427,14 +436,61 @@ export class HomeComponent implements OnInit {
         }
       })
     }
-    let matrix = this.floydInstances.distance.dist
+    this.lineChartTimeData = {
+      labels: data.map(d => d.name),
+      datasets: data.map(d => {
+        return {
+          data: data.map((ele: any) => {
+            if (d.id == ele.id) return 0
+            if (d.time[ele.id] === undefined) return Infinity
+            return d.time[ele.id].shortestUnit
+          }),
+          label: d.name,
+          fill: 'origin',
+        }
+      })
+    }
 
-    this.scatterPlotData = {
+    this.barPlotDistanceData = {
+      labels: data.map(d => d.name),
+      datasets: data.map(d => {
+        return {
+          data: data.map((ele: any) => {
+            if (d.id == ele.id) return 0
+            if (d.distance[ele.id] === undefined) return Infinity
+            return d.distance[ele.id].shortestUnit
+          }),
+          label: d.name,
+          fill: 'origin',
+        }
+      })
+
+    }
+
+    this.barPlotTimeData = {
+      labels: data.map(d => d.name),
+      datasets: data.map(d => {
+        return {
+          data: data.map((ele: any) => {
+            if (d.id == ele.id) return 0
+            if (d.time[ele.id] === undefined) return Infinity
+            return d.time[ele.id].shortestUnit
+          }),
+          label: d.name,
+          fill: 'origin',
+        }
+      })
+
+    }
+
+    /*let dmatrix = this.floydInstances.distance.dist
+
+    this.scatterPlotDistanceData = {
       labels: [],
       //  @ts-ignore
-      datasets: matrix.map((row, idx) => {
+      datasets: dmatrix.map((row, idx) => {
         return {
-          data: row.map((ele, idx2) => {
+          data: row.map((ele: number, idx2: number) => {
             if (idx == idx2) return 0
             if (ele === Infinity) return 0
             return {
@@ -448,6 +504,27 @@ export class HomeComponent implements OnInit {
         }
       })
     }
+
+    let tmatrix = this.floydInstances.time.dist
+    this.scatterPlotTimeData = {
+      labels: [],
+      //  @ts-ignore
+      datasets: tmatrix.map((row, idx) => {
+        return {
+          data: row.map((ele:number, idx2:number) => {
+            if (idx == idx2) return 0
+            if (ele === Infinity) return 0
+            return {
+              x: idx,
+              y: idx2,
+              r: ele,
+            }
+          }),
+          label: data[idx].name,
+          fill: 'origin',
+        }
+      })
+    } */
     setTimeout(() => {
       this.charts.forEach((ele) => {
         ele.chart.update()
@@ -463,4 +540,33 @@ export class HomeComponent implements OnInit {
     let end = this.cy.getElementById(endId).data().name
     return `${this.form('param')} from ${start} to ${end} is ${value}`
   }
+
+  public barChartOptions: ChartConfiguration['options'] = {
+    responsive: true,
+  };
+  
+  public barChartType: ChartType = 'bar';
+
+  // events
+  public chartClicked({
+    event,
+    active,
+  }: {
+    event: ChartEvent;
+    active: object[];
+  }): void {
+    console.log(event, active);
+  }
+
+  public chartHovered({
+    event,
+    active,
+  }: {
+    event: ChartEvent;
+    active: object[];
+  }): void {
+    console.log(event, active);
+  }
+
+
 }

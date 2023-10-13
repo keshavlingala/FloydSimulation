@@ -1,3 +1,4 @@
+
 <div class="home-module">
   <div class="left" [formGroup]="formGroup">
     <div class="form">
@@ -82,16 +83,84 @@
   </div>
 </div>
 <div class="w-100">
+    <mat-tab-group>
+         
+        <!-- Chart Component - Conditional Rendering -->
+        
+          <!-- Line Chart Component with chart data --> 
+          <mat-tab label="Line Chart"> 
+            <mat-form-field>
+              <mat-label>Type of Graph</mat-label>
+              <mat-select [(ngModel)]="selectedOption">
+                <mat-option value="distance">Distance</mat-option>
+                <mat-option value="time">Time</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <canvas
+              baseChart
+              class="chart"
+              [data]="selectedOption === 'distance' ? lineChartDistanceData : lineChartTimeData"
+              [options]="{elements: {line: {tension: 0.5}}, responsive: true}"
+              [legend]="true"
+              type="line"
+            ></canvas>
+          </mat-tab>
+          
+          <mat-tab label="Bar Chart"> 
+            <mat-form-field>
+              <mat-label>Type of Graph</mat-label>
+              <mat-select [(ngModel)]="selectedOption">
+                <mat-option value="distance">Distance</mat-option>
+                <mat-option value="time">Time</mat-option>
+              </mat-select>
+            </mat-form-field>
+            
+            <canvas
+              baseChart
+              class="chart"
+              [data]="selectedOption === 'distance' ? barPlotDistanceData : barPlotTimeData"
+              [options]="barChartOptions"
+              [type]= 'barChartType'
+              
+            >
+            </canvas>
+          </mat-tab>
+        
+          <mat-tab label="Dist Matrix">
+            <mat-form-field>
+              <mat-label>Type of Graph</mat-label>
+              <mat-select [(ngModel)]="selectedOption">
+                <mat-option value="distance">Distance</mat-option>
+                <mat-option value="time">Time</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <div class="table-wrapper p-3 text-center">
+              <table class="table table-bordered shadow-lg">
+                <thead class="thead-dark">
+                <tr>
+                  <th scope="col" class="bg-black text-white">-</th>
+                  <th scope="col" *ngFor="let node of getLabels" class="bg-black text-white">
+                    {{node}}
+                  </th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let row of selectedOption === 'distance' ? floydInstances.distance.dist : floydInstances.time.dist; let i=index">
+                  <th scope="row" class="bg-dark text-white">{{getLabels[i]}}</th>
+                  <td *ngFor="let cell of row" class="cell">
+                    {{ cell }}
+                  </td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+          </mat-tab>
+        
+    </mat-tab-group>
+  <!--
   <mat-tab-group>
-    <mat-tab label="Line Chart">
-      <canvas
-        baseChart
-        class="chart"
-        [data]="lineChartData"
-        [options]="{elements: {line: {tension: 0.5}}, responsive: true}"
-        [legend]="true"
-        type="line"
-      ></canvas>
+    
+       
     </mat-tab>
     <mat-tab label="Bubble Chart">
       <canvas
@@ -101,27 +170,6 @@
         type="scatter"
       ></canvas>
     </mat-tab>
-    <mat-tab label="Dist Matrix">
-      <div class="table-wrapper p-3 text-center">
-        <table class="table table-bordered shadow-lg">
-          <thead class="thead-dark">
-          <tr>
-            <th scope="col" class="bg-black text-white">-</th>
-            <th scope="col" *ngFor="let node of getLabels" class="bg-black text-white">
-              {{node}}
-            </th>
-          </tr>
-          </thead>
-          <tbody>
-          <tr *ngFor="let row of floydInstances.distance.dist; let i=index">
-            <th scope="row" class="bg-dark text-white">{{getLabels[i]}}</th>
-            <td *ngFor="let cell of row" class="cell">
-              {{ cell }}
-            </td>
-          </tr>
-          </tbody>
-        </table>
-      </div>
-    </mat-tab>
-  </mat-tab-group>
+   
+-->
 </div>
