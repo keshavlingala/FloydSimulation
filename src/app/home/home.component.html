@@ -1,10 +1,9 @@
-
 <div class="home-module">
   <div class="left" [formGroup]="formGroup">
     <div class="form">
       <h5>Shortest Path Calculator</h5>
       <h5 *ngIf="formGroup.get('start').value && formGroup.get('end').value" class="colored">Shortest {{form('param')}}
-        is {{getShortestUnit}}</h5>
+        is {{getShortestUnit | number:'1.1'}}</h5>
       <div class="f-row">
         <mat-form-field appearance="outline">
           <mat-label>Select Start</mat-label>
@@ -15,9 +14,10 @@
         <mat-form-field appearance="outline">
           <mat-label>Select End</mat-label>
           <mat-select formControlName="end" placeholder="Destination">
-            <mat-option [matTooltip]="getToolTip(node.id())" matTooltipPosition="after" *ngFor="let node of nodes" [value]="node.id()">
+            <mat-option [matTooltip]="getToolTip(node.id())" matTooltipPosition="after" *ngFor="let node of nodes"
+                        [value]="node.id()">
               {{node.data().name}} <span *ngIf="getDistanceHere(node.id())"
-                                         class="colored">({{getDistanceHere(node.id())}})</span>
+                                         class="colored">({{getDistanceHere(node.id()) | number:'1.0-2'}})</span>
             </mat-option>
           </mat-select>
         </mat-form-field>
@@ -30,14 +30,20 @@
         </mat-select>
       </mat-form-field>
       <div class="f-row">
-        <button matTooltip="Click to Visualize Path" mat-raised-button color="primary" (click)="getShortestPath()">Visualize</button>
-        <button matTooltip="Reset Start,End Nodes, and Visualized Path" mat-flat-button color="warn" (click)="resetPath()">Reset</button>
+        <button matTooltip="Click to Visualize Path" mat-raised-button color="primary" (click)="getShortestPath()">
+          Visualize
+        </button>
+        <button matTooltip="Reset Start,End Nodes, and Visualized Path" mat-flat-button color="warn"
+                (click)="resetPath()">Reset
+        </button>
       </div>
       <div class="f-row">
-        <button matTooltip="Change The Nodes and Edges Layout" mat-flat-button color="accent" (click)="resetLayout()">Change Layout</button>
+        <button matTooltip="Change The Nodes and Edges Layout" mat-flat-button color="accent" (click)="resetLayout()">
+          Change Layout
+        </button>
       </div>
     </div>
-    <h5 class="mb-lg-5">Place Actions</h5>
+    <h5>Place Actions</h5>
     <div class="f-row">
       <mat-form-field appearance="outline">
         <mat-label>Add new Place</mat-label>
@@ -51,8 +57,8 @@
     <mat-form-field appearance="outline">
       <mat-label>Select Map</mat-label>
       <mat-select formControlName="map">
-        <input placeholder=" Enter Zipcode" class="select-input" formControlName="zipcode" (blur)="enteredZipCode()">
-        <mat-option [value]="form('zipcode')">{{form('zipcode')}}</mat-option>
+        <input placeholder="Zipcode" class="select-input" formControlName="zipcode" (blur)="enteredZipCode()">
+        <mat-option [value]="form('zipcode')">{{form('zipcode')}</mat-option>
         <mat-option *ngFor="let map of maps" [value]="map.id">{{map.name}}</mat-option>
       </mat-select>
     </mat-form-field>
@@ -83,93 +89,79 @@
   </div>
 </div>
 <div class="w-100">
-    <mat-tab-group>
-         
-        <!-- Chart Component - Conditional Rendering -->
-        
-          <!-- Line Chart Component with chart data --> 
-          <mat-tab label="Line Chart"> 
-            <mat-form-field>
-              <mat-label>Type of Graph</mat-label>
-              <mat-select [(ngModel)]="selectedOption">
-                <mat-option value="distance">Distance</mat-option>
-                <mat-option value="time">Time</mat-option>
-              </mat-select>
-            </mat-form-field>
-            <canvas
-              baseChart
-              class="chart"
-              [data]="selectedOption === 'distance' ? lineChartDistanceData : lineChartTimeData"
-              [options]="{elements: {line: {tension: 0.5}}, responsive: true}"
-              [legend]="true"
-              type="line"
-            ></canvas>
-          </mat-tab>
-          
-          <mat-tab label="Bar Chart"> 
-            <mat-form-field>
-              <mat-label>Type of Graph</mat-label>
-              <mat-select [(ngModel)]="selectedOption">
-                <mat-option value="distance">Distance</mat-option>
-                <mat-option value="time">Time</mat-option>
-              </mat-select>
-            </mat-form-field>
-            
-            <canvas
-              baseChart
-              class="chart"
-              [data]="selectedOption === 'distance' ? barPlotDistanceData : barPlotTimeData"
-              [options]="barChartOptions"
-              [type]= 'barChartType'
-              
-            >
-            </canvas>
-          </mat-tab>
-        
-          <mat-tab label="Dist Matrix">
-            <mat-form-field>
-              <mat-label>Type of Graph</mat-label>
-              <mat-select [(ngModel)]="selectedOption">
-                <mat-option value="distance">Distance</mat-option>
-                <mat-option value="time">Time</mat-option>
-              </mat-select>
-            </mat-form-field>
-            <div class="table-wrapper p-3 text-center">
-              <table class="table table-bordered shadow-lg">
-                <thead class="thead-dark">
-                <tr>
-                  <th scope="col" class="bg-black text-white">-</th>
-                  <th scope="col" *ngFor="let node of getLabels" class="bg-black text-white">
-                    {{node}}
-                  </th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr *ngFor="let row of selectedOption === 'distance' ? floydInstances.distance.dist : floydInstances.time.dist; let i=index">
-                  <th scope="row" class="bg-dark text-white">{{getLabels[i]}}</th>
-                  <td *ngFor="let cell of row" class="cell">
-                    {{ cell }}
-                  </td>
-                </tr>
-                </tbody>
-              </table>
-            </div>
-          </mat-tab>
-        
-    </mat-tab-group>
-  <!--
   <mat-tab-group>
-    
-       
-    </mat-tab>
-    <mat-tab label="Bubble Chart">
+
+    <!-- Chart Component - Conditional Rendering -->
+
+    <!-- Line Chart Component with chart data -->
+    <mat-tab label="Line Chart">
+      <mat-form-field>
+        <mat-label>Type of Graph</mat-label>
+        <mat-select [(ngModel)]="selectedOption">
+          <mat-option value="distance">Distance</mat-option>
+          <mat-option value="time">Time</mat-option>
+        </mat-select>
+      </mat-form-field>
       <canvas
         baseChart
         class="chart"
-        [data]="scatterPlotData"
-        type="scatter"
+        [data]="selectedOption === 'distance' ? lineChartDistanceData : lineChartTimeData"
+        [options]="{elements: {line: {tension: 0.5}}, responsive: true}"
+        [legend]="true"
+        type="line"
       ></canvas>
     </mat-tab>
-   
--->
+
+    <mat-tab label="Bar Chart">
+      <mat-form-field>
+        <mat-label>Type of Graph</mat-label>
+        <mat-select [(ngModel)]="selectedOption">
+          <mat-option value="distance">Distance</mat-option>
+          <mat-option value="time">Time</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <canvas
+        baseChart
+        class="chart"
+        [data]="selectedOption === 'distance' ? barPlotDistanceData : barPlotTimeData"
+        [options]="barChartOptions"
+        [type]='barChartType'
+
+      >
+      </canvas>
+    </mat-tab>
+
+    <mat-tab label="Dist Matrix">
+      <mat-form-field>
+        <mat-label>Type of Graph</mat-label>
+        <mat-select [(ngModel)]="selectedOption">
+          <mat-option value="distance">Distance</mat-option>
+          <mat-option value="time">Time</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <div class="table-wrapper p-3 text-center">
+        <table class="table table-bordered shadow-lg">
+          <thead class="thead-dark">
+          <tr>
+            <th scope="col" class="bg-black text-white">-</th>
+            <th scope="col" *ngFor="let node of getLabels" class="bg-black text-white">
+              {{node}}
+            </th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr
+            *ngFor="let row of selectedOption === 'distance' ? floydInstances.distance.dist : floydInstances.time.dist; let i=index">
+            <th scope="row" class="bg-dark text-white">{{getLabels[i]}}</th>
+            <td *ngFor="let cell of row" class="cell">
+              {{ cell }}
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </mat-tab>
+
+  </mat-tab-group>
 </div>

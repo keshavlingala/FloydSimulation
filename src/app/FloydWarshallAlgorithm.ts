@@ -11,17 +11,20 @@ export default class FloydWarshallAlgorithm {
   nodeIds: string[]
 
   constructor(private edges: EdgeCollection, private nodes: NodeCollection, param: string) {
+    // Get nodes and edges
     this.nodeIds = nodes.map((ele, idx) => ele.id())
     // Graph Creation
     const graph: number[][] = Array.from({length: this.nodeIds.length}, () => Array(this.nodeIds.length).fill(Infinity));
     for (let i = 0; i < this.nodeIds.length; i++) {
       graph[i][i] = 0;
     }
+    // Fill the graph with the input edges
     edges.forEach(edge => {
       const sourceIndex = this.nodeIds.indexOf(edge.source().id())
       const targetIndex = this.nodeIds.indexOf(edge.target().id())
       graph[sourceIndex][targetIndex] = edge.data('isBlocked') == true ? INF : +edge.data(param);
     })
+    // Initialize the graph
     this.graph = graph
     const n = nodes.length
     this.dist = Array.from({length: n}, () => Array(n).fill(INF));
@@ -100,7 +103,7 @@ export default class FloydWarshallAlgorithm {
       let source = this.nodeIds[path[i]]
       let target = this.nodeIds[path[i + 1]]
       shortestPathEdges.push(edges.filter(`[source="${source}"][target="${target}"]`).first().data())
-      
+
     }
     return {
       sourceId,
@@ -113,9 +116,9 @@ export default class FloydWarshallAlgorithm {
 }
 
 export interface FloydNodeData {
-  sourceId?: string,
-  targetId?: string,
-  pathEdges?: any[],
-  shortestUnit?: number,
-  shortestPath?: string[],
+  sourceId?: string, // source node id
+  targetId?: string, // target node id
+  pathEdges?: any[], // shortest path edges
+  shortestUnit?: number, //shortest path unit
+  shortestPath?: string[], // shortest path node ids
 }
