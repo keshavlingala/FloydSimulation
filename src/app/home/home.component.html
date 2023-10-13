@@ -37,7 +37,7 @@
         <button matTooltip="Change The Nodes and Edges Layout" mat-flat-button color="accent" (click)="resetLayout()">Change Layout</button>
       </div>
     </div>
-    <h5 class="mb-lg-5">Place Actions</h5>
+    <h5>Place Actions</h5>
     <div class="f-row">
       <mat-form-field appearance="outline">
         <mat-label>Add new Place</mat-label>
@@ -83,12 +83,12 @@
   </div>
 </div>
 <div class="w-100">
-    <mat-tab-group>
-         
+    <mat-tab-group >
+
         <!-- Chart Component - Conditional Rendering -->
-        
-          <!-- Line Chart Component with chart data --> 
-          <mat-tab label="Line Chart"> 
+
+          <!-- Line Chart Component with chart data -->
+          <mat-tab label="Line Chart">
             <mat-form-field>
               <mat-label>Type of Graph</mat-label>
               <mat-select [(ngModel)]="selectedOption">
@@ -105,8 +105,8 @@
               type="line"
             ></canvas>
           </mat-tab>
-          
-          <mat-tab label="Bar Chart"> 
+
+          <mat-tab label="Bar Chart">
             <mat-form-field>
               <mat-label>Type of Graph</mat-label>
               <mat-select [(ngModel)]="selectedOption">
@@ -114,18 +114,18 @@
                 <mat-option value="time">Time</mat-option>
               </mat-select>
             </mat-form-field>
-            
+
             <canvas
               baseChart
               class="chart"
               [data]="selectedOption === 'distance' ? barPlotDistanceData : barPlotTimeData"
               [options]="barChartOptions"
               [type]= 'barChartType'
-              
+
             >
             </canvas>
           </mat-tab>
-        
+
           <mat-tab label="Dist Matrix">
             <mat-form-field>
               <mat-label>Type of Graph</mat-label>
@@ -155,12 +155,12 @@
               </table>
             </div>
           </mat-tab>
-        
+
     </mat-tab-group>
   <!--
   <mat-tab-group>
-    
-       
+
+
     </mat-tab>
     <mat-tab label="Bubble Chart">
       <canvas
@@ -170,6 +170,6 @@
         type="scatter"
       ></canvas>
     </mat-tab>
-   
+
 -->
 </div>
