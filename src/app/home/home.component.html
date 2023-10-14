@@ -58,7 +58,7 @@
       <mat-label>Select Map</mat-label>
       <mat-select formControlName="map">
         <input placeholder="Zipcode" class="select-input" formControlName="zipcode" (blur)="enteredZipCode()">
-        <mat-option [value]="form('zipcode')">{{form('zipcode') || 'Type ZipCode Above}}</mat-option>
+        <mat-option [value]="form('zipcode')">{{form('zipcode') || 'Type ZipCode Above'}}</mat-option>
         <mat-option *ngFor="let map of maps" [value]="map.id">{{map.name}}</mat-option>
       </mat-select>
     </mat-form-field>
