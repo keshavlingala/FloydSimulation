@@ -5,13 +5,13 @@
       <h5 *ngIf="formGroup.get('start').value && formGroup.get('end').value" class="colored">Shortest {{form('param')}}
         is {{getShortestUnit | number:'1.1'}}</h5>
       <div class="f-row">
-        <mat-form-field appearance="outline">
+        <mat-form-field matTooltip="Select Start Place" matTooltipPosition="above"  appearance="outline">
           <mat-label>Select Start</mat-label>
           <mat-select formControlName="start" placeholder="Source">
             <mat-option *ngFor="let node of nodes" [value]="node.id()">{{node.data().name}}</mat-option>
           </mat-select>
         </mat-form-field>
-        <mat-form-field appearance="outline">
+        <mat-form-field matTooltip="Select End Place" matTooltipPosition="above" appearance="outline">
           <mat-label>Select End</mat-label>
           <mat-select formControlName="end" placeholder="Destination">
             <mat-option [matTooltip]="getToolTip(node.id())" matTooltipPosition="after" *ngFor="let node of nodes"
@@ -22,7 +22,7 @@
           </mat-select>
         </mat-form-field>
       </div>
-      <mat-form-field appearance="outline">
+      <mat-form-field matTooltip="Change the Parameter for Calculation" matTooltipPosition="after" appearance="outline">
         <mat-label>Shortest</mat-label>
         <mat-select formControlName="param">
           <mat-option value="distance">Distance</mat-option>
@@ -30,21 +30,21 @@
         </mat-select>
       </mat-form-field>
       <div class="f-row">
-        <button matTooltip="Click to Visualize Path" mat-raised-button color="primary" (click)="getShortestPath()">
+        <button matTooltip="Click to Visualize Path" matTooltipPosition="after" mat-raised-button color="primary" (click)="getShortestPath()">
           Visualize
         </button>
-        <button matTooltip="Reset Start,End Nodes, and Visualized Path" mat-flat-button color="warn"
+        <button matTooltip="Reset Start,End Nodes, and Visualized Path" matTooltipPosition="after" mat-flat-button color="warn"
                 (click)="resetPath()">Reset
         </button>
       </div>
       <div class="f-row">
-        <button matTooltip="Change The Nodes and Edges Layout" mat-flat-button color="accent" (click)="resetLayout()">
+        <button matTooltip="Change The Nodes and Edges Layout" matTooltipPosition="after" mat-flat-button color="accent" (click)="resetLayout()">
           Change Layout
         </button>
       </div>
     </div>
     <h5>Place Actions</h5>
-    <div class="f-row">
+    <div matTooltip="Add a new place" matTooltipPosition="after" class="f-row">
       <mat-form-field appearance="outline">
         <mat-label>Add new Place</mat-label>
         <input matInput formControlName="newNodeName" (keyup.enter)="addNewNode()" placeholder="Node name">
@@ -54,7 +54,7 @@
         </button>
       </mat-form-field>
     </div>
-    <mat-form-field appearance="outline">
+    <mat-form-field matTooltip="Change the Entire Map" matTooltipPosition="after" appearance="outline">
       <mat-label>Select Map</mat-label>
       <mat-select formControlName="map">
         <input placeholder="Zipcode" class="select-input" formControlName="zipcode" (blur)="enteredZipCode()">
@@ -79,9 +79,9 @@
       <h5>Data Browser</h5>
       <ngx-json-viewer [json]="elementData" [expanded]="false"></ngx-json-viewer>
     </div>
-    <button matTooltip="Export the Map" (click)="exportJSON()" mat-stroked-button color="primary">
+    <button matTooltip="Export the Map as JSON" matTooltipPosition="after" (click)="exportJSON()" mat-stroked-button color="primary">
       <mat-icon>upload</mat-icon>
-      Export JSON
+      Export Map
     </button>
   </div>
   <div class="right">
