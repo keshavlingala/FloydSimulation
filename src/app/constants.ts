@@ -51,3 +51,10 @@ export const layout = {
   animate: true,
 
 }
+
+
+export const YELP_API = 'https://cors-anywhere.herokuapp.com/https://api.yelp.com/v3/'
+export const YELP_GRAPHQL = 'https://cors-anywhere.herokuapp.com/https://api.yelp.com/v3/graphql'
+export const YELP_API_SEARCH = YELP_API + 'businesses/search'
+// export const YELP_API = 'https://cors-anywhere.herokuapp.com/https://api.yelp.com/v3/businesses/search?location=loca&latitude=123&longitude=123&sort_by=best_match&limit=20'
+export const YELP_API_KEY = 'wuY3OeRn5CaWG7APNMgaqzH6_XhZxBT3bKPrdJRIs0UfKUvttGPjbVAEs1sLeSUoRHLVjqAYQznZh6c4_tX1yxVZP3YQT9Lt8zojCksnbL0pSdC9CAe_P30_jVtpZXYx'

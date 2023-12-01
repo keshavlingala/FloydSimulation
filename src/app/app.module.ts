@@ -27,6 +27,10 @@ import { NgChartsModule } from 'ng2-charts';
 import {MatTabsModule} from "@angular/material/tabs";
 import {MatTooltipModule} from "@angular/material/tooltip";
 import {HttpClientModule} from "@angular/common/http";
+import { TspComponent } from './tsp/tsp.component';
+import {MatCardModule} from "@angular/material/card";
+import {MatListModule} from "@angular/material/list";
+import { GraphQLModule } from './graphql.module';
 
 
 @NgModule({
@@ -34,7 +38,8 @@ import {HttpClientModule} from "@angular/common/http";
     AppComponent,
     HomeComponent,
     EdgeDialogComponent,
-    InfoDialog
+    InfoDialog,
+    TspComponent
   ],
   imports: [
     BrowserModule,
@@ -61,7 +66,10 @@ import {HttpClientModule} from "@angular/common/http";
     MatTabsModule,
     MatTooltipModule,
     HttpClientModule,
-    
+    MatCardModule,
+    MatListModule,
+    GraphQLModule,
+
   ],
   providers: [],
   bootstrap: [AppComponent]

@@ -1,0 +1,129 @@
+<div class="home-module">
+  <div class="left" [formGroup]="formGroup">
+    <div class="form">
+      <h5>Travelling Salesman Problem Simulator</h5>
+      <div class="f-row">
+        <button matTooltip="Click to Apply Simulated Annealing" matTooltipPosition="after" mat-raised-button
+                color="primary"
+                (click)="tspSolve()">
+          Apply TSP
+        </button>
+      </div>
+      <div class="f-row">
+        <button matTooltip="Change The Nodes and Edges Layout" matTooltipPosition="after" mat-flat-button color="accent"
+                (click)="resetLayout()">
+          Change Layout
+        </button>
+        <button matTooltip="Change The Nodes and Edges Layout" matTooltipPosition="after" mat-flat-button
+                color="primary"
+                (click)="openRouteInMaps()">
+          Start Navigation
+        </button>
+      </div>
+    </div>
+    <h5>Place Actions</h5>
+    <div class="f-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Search Near Coordinates ( Current Location)</mat-label>
+        <input matInput placeholder="10.2435,20.234" formControlName="latlng">
+      </mat-form-field>
+    </div>
+    <div matTooltip="Add a new place" matTooltipPosition="after" class="f-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Search & Add Place</mat-label>
+        <input matInput formControlName="location" (keyup.enter)="addNewNode()" placeholder="Walmart, Anaheim">
+        <button *ngIf="form('location')" matSuffix mat-icon-button aria-label="Add"
+                (click)="addNewNode()">
+          <mat-icon>add</mat-icon>
+        </button>
+      </mat-form-field>
+    </div>
+    <button (click)="addNewNode()" mat-raised-button color="primary">Search</button>
+    <div class="places">
+      <mat-card *ngFor="let place of businesses">
+        <mat-card-header>
+          <div mat-card-avatar class="avatar">
+            <img [src]="place.image_url" alt="Image">
+          </div>
+          <mat-card-title>{{place.name}}</mat-card-title>
+          <mat-card-subtitle>{{place.location.display_address}}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-button color="primary" matTooltip="Add Place to Canvas" matTooltipPosition="above"
+                  (click)="addPlace(place)">Add
+          </button>
+          <button mat-button color="primary" matTooltip="View Place in Yelp" matTooltipPosition="above"
+                  (click)="openWindow(place.url)">View Place
+          </button>
+          <button mat-button color="accent" matTooltip="Mark Place in Google Maps" matTooltipPosition="above"
+                  (click)="openInGoogle(place)">Show In Google
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+    <h5>Add Custom Place</h5>
+    <mat-form-field appearance="outline">
+      <mat-label>Add Custom Lat, Lng Values</mat-label>
+      <input matInput formControlName="customLocation" placeholder="Latitude,Longitude"
+             (keyup.enter)="addCustomPlace()">
+    </mat-form-field>
+    <div class="f-row" *ngIf="elementData">
+      <button mat-stroked-button color="warn" (click)="deleteSelected()">Delete</button>
+    </div>
+    <h5>Debug Actions</h5>
+    <div class="f-row">
+      <mat-slide-toggle color="accent" formControlName="debugMode">Data Browser</mat-slide-toggle>
+    </div>
+    <div *ngIf="form('debugMode')&&elementData!!" class="data-browser">
+      <h5>Data Browser</h5>
+      <ngx-json-viewer [json]="elementData" [expanded]="false"></ngx-json-viewer>
+    </div>
+  </div>
+  <div class="right">
+    <div id="cy"></div>
+    <mat-card *ngIf="elementData">
+      <mat-card-header>
+        <div mat-card-avatar class="avatar">
+          <img [src]="elementData.image_url" alt="Image">
+        </div>
+        <mat-card-title>{{elementData.name}}</mat-card-title>
+        <mat-card-subtitle>{{elementData.location.display_address}}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            Rating: {{elementData.rating}} <br>
+            Price: {{elementData.price}} <br>
+            Phone: {{elementData.display_phone}} <br>
+            Alias: {{elementData.alias}} <br>
+            Address 1: {{elementData.location.address1}} <br>
+            Address 2: {{elementData.location.address2}} <br>
+            Address 3: {{elementData.location.address3}} <br>
+            City: {{elementData.location.city}} <br>
+            Zip Code: {{elementData.location.zip_code}} <br>
+            Country: {{elementData.location.country}} <br>
+            State: {{elementData.location.state}} <br>
+            Transactions: {{elementData.transactions.join(',')}} <br>
+          </div>
+          <div>
+            <img [src]="elementData.image_url" alt="Image" width="150px">
+          </div>
+        </div>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-button color="primary" matTooltip="Add Place to Canvas" matTooltipPosition="above"
+                (click)="addPlace(elementData)">Add
+        </button>
+        <button mat-button color="primary" matTooltip="View Place in Yelp" matTooltipPosition="above"
+                (click)="openWindow(elementData.url)">View Place
+        </button>
+        <button mat-button color="accent" matTooltip="Mark Place in Google Maps" matTooltipPosition="above"
+                (click)="openInGoogle(elementData)">Show In Google
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

@@ -1,7 +1,8 @@
-<mat-toolbar color="primary">
-  Floyd Visualizer
+<mat-toolbar color="primary" class="toolbar">
+  <button mat-button routerLink="/">Floyd Simulator</button>
+  <button mat-button routerLink="/tsp">Travelling Salesman Simulator</button>
   <span class="flex-fill"></span>
-  <button (click)="openInfo()" mat-icon-button routerLink="/home" >
+  <button (click)="openInfo()" mat-icon-button routerLink="/home">
     <mat-icon>info</mat-icon>
   </button>
 </mat-toolbar>

@@ -1,0 +1,92 @@
+
+.home-module {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  gap: 1em;
+  padding-bottom: 1em;
+}
+
+.left {
+  border: 1px solid black;
+  display: flex;
+  width: 30%;
+  flex-direction: column;
+  gap: 0.7em;
+  padding: 1em;
+}
+
+.right {
+  display: flex;
+  width: 70%;
+  height: 90vh;
+  flex-direction: column;
+}
+
+#cy {
+  width: 100%;
+  height: 100%;
+  border: 1px solid black;
+  background-color: #673ab70f;
+  min-height: 90vh;
+  max-width: 100%;
+}
+
+.node-item {
+  width: 80px;
+  height: 80px;
+  background-color: red;
+  border-radius: 50%;
+}
+
+.data-browser {
+  border: 1px solid black
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+
+.flex-small {
+  flex: 0.1 !important;
+}
+
+.highlighted-button1 {
+  background-color: rgb(15, 105, 93);
+}
+
+.places {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  padding: 1em;
+  max-height: 500px;
+  overflow: scroll;
+  border: 1px solid black;
+}
+
+mat-card.places:hover {
+  background-color: #673ab70f;
+  cursor: pointer;
+}
+
+
+.avatar {
+  background-size: cover;
+
+  img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+}
+
+mat-card-title {
+  font-size: 0.8em;
+  font-weight: bold;
+  margin: 0;
+  padding: 0;
+}

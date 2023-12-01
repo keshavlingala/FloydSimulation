@@ -8,6 +8,7 @@ import {InfoDialog} from "./InfoDialog";
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent implements OnInit {
+  title= 'Floyd Simulation';
   constructor(
     private dialog: MatDialog
   ) {

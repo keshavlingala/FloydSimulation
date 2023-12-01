@@ -23,7 +23,7 @@ import {Component} from '@angular/core';
                   </li>
               </mat-expansion-panel>
               <mat-expansion-panel>
-
+                <button mat-raised-button color="accent" routerLink="/tsp">Travelling Salesman Problem</button>
                   <mat-expansion-panel-header>
                       <mat-panel-title>
                           Adding weights Distance/Time
@@ -35,9 +35,9 @@ import {Component} from '@angular/core';
                   <li>1.Double click on a source node(the node you wanted to have as source)</li>
                   <li>2.Double Click on Destination node and you will be able to add weights(Distance/Time)</li>
                   <li>3.Click on Ok. The map is then adjusted with all the data dynamically.</li>
-                  
+
               </mat-expansion-panel>
-              
+
               <mat-expansion-panel>
                   <mat-expansion-panel-header>
                       <mat-panel-title>
@@ -86,7 +86,7 @@ import {Component} from '@angular/core';
 
                   <mat-expansion-panel-header>
                       <mat-panel-title>
-                          View all the Details/Actions of Floyd Warshall Algorithm 
+                          View all the Details/Actions of Floyd Warshall Algorithm
                       </mat-panel-title>
                       <mat-panel-description>
                           Step by Step path directions and elemental details of the Floyd Warshall Algorithm
@@ -102,7 +102,7 @@ import {Component} from '@angular/core';
 
                   <mat-expansion-panel-header>
                       <mat-panel-title>
-                          View the Charts 
+                          View the Charts
                       </mat-panel-title>
                       <mat-panel-description>
                           Distance/Time charts between the places on Map.
