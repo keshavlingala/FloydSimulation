@@ -91,7 +91,8 @@ export class TspComponent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit() {
     // Reload Webpage
-    if(localStorage.getItem('reload') === 'true') {
+    if (localStorage.getItem('reload') === null) localStorage.setItem('reload', 'true')
+    if (localStorage.getItem('reload') === 'true') {
       localStorage.setItem('reload', 'false')
       window.location.reload()
     }
