@@ -7,6 +7,8 @@ import {Component} from '@angular/core';
   template: `
       <h1 mat-dialog-title>How to use Floyd Simulator</h1>
       <mat-dialog-content>
+          <button mat-raised-button color="accent" (click)="openPdf()">Travelling Salesman Problem Instructions</button>
+          <button mat-raised-button color="primary" (click)="openLink()">Open Instructions Link</button>
           <mat-accordion class="gap-1">
               <mat-expansion-panel>
                   <mat-expansion-panel-header>
@@ -23,7 +25,6 @@ import {Component} from '@angular/core';
                   </li>
               </mat-expansion-panel>
               <mat-expansion-panel>
-                <button mat-raised-button color="accent" routerLink="/tsp">Travelling Salesman Problem</button>
                   <mat-expansion-panel-header>
                       <mat-panel-title>
                           Adding weights Distance/Time
@@ -48,10 +49,13 @@ import {Component} from '@angular/core';
                       </mat-panel-description>
                   </mat-expansion-panel-header>
                   <div class="f-row">
-                      <button matTooltip="Visualize Shortest Path" mat-stroked-button color="primary" (click)="showData('button1')"><em>Visualize</em></button>
-                      <button matTooltip="Block a path" mat-stroked-button color="warn" (click)="showData('button2')"><em>Block Functionality</em>
+                      <button matTooltip="Visualize Shortest Path" mat-stroked-button color="primary"
+                              (click)="showData('button1')"><em>Visualize</em></button>
+                      <button matTooltip="Block a path" mat-stroked-button color="warn" (click)="showData('button2')">
+                          <em>Block Functionality</em>
                       </button>
-                      <button matTooltip="Change your map" mat-stroked-button color="accent" (click)="showData('button3')"><em>Change Location</em>
+                      <button matTooltip="Change your map" mat-stroked-button color="accent"
+                              (click)="showData('button3')"><em>Change Location</em>
                       </button>
                   </div>
                   <div *ngIf="showButton1Data">
@@ -74,7 +78,9 @@ import {Component} from '@angular/core';
                   </div>
                   <div *ngIf="showButton3Data">
                       <h3><strong>Verify other Locations/ How to Export your Map</strong></h3>
-                      <li>1.Make use of the Select Map dropdown. This consists list of various maps and a zipcode search</li>
+                      <li>1.Make use of the Select Map dropdown. This consists list of various maps and a zipcode
+                          search
+                      </li>
                       <li>2.Enter the area zipcode to load the map if you want to search other city maps.</li>
                       <li>3. Hit Enter for the map to load.</li>
                       <li>4.Export JSON button is provided to download the current or changed map.</li>
@@ -94,7 +100,9 @@ import {Component} from '@angular/core';
                   </mat-expansion-panel-header>
                   <li>1.Turn on the Data Browser Toggle Button.</li>
                   <li>2.If you want to view the details of elements just click on the elements(nodes/edges)</li>
-                  <li>3.When the shortest past is visualized, the details of all the elements and the paths are diplayed.</li>
+                  <li>3.When the shortest past is visualized, the details of all the elements and the paths are
+                      diplayed.
+                  </li>
                   <li> Note: This data browser shows all the details of the Elements or Actions selected.</li>
 
               </mat-expansion-panel>
@@ -149,6 +157,13 @@ export class InfoDialog {
 
   }
 
+  openPdf() {
+    window.open('assets/Instructions.pdf', '_blank');
+  }
+
+  openLink() {
+    window.open('https://app.tango.us/app/workflow/Using-TSP-to-Navigate-and-Add-Places-0c4305d53faf4b819dba4c24a537935a', '_blank');
+  }
 }
 
 

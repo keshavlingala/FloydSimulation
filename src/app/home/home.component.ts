@@ -1,4 +1,4 @@
-import {Component, OnInit, QueryList, ViewChildren} from '@angular/core';
+import {Component, OnDestroy, OnInit, QueryList, ViewChildren} from '@angular/core';
 import cytoscape, {Core, NodeCollection, Singular} from 'cytoscape';
 import {FormControl, FormGroup} from "@angular/forms";
 import {MatSnackBar} from "@angular/material/snack-bar";
@@ -7,15 +7,15 @@ import FloydWarshallAlgorithm from "../FloydWarshallAlgorithm";
 import {MatDialog} from "@angular/material/dialog";
 import {EdgeDialogComponent} from "../edge-dialog.component";
 import {layout, nodeSize, styles} from "../constants";
-import {ChartConfiguration, ChartData, ChartEvent, ChartType} from "chart.js";
+import {ChartConfiguration, ChartEvent, ChartType} from "chart.js";
 import {BaseChartDirective} from "ng2-charts";
 import {HttpClient} from "@angular/common/http";
 
 
 @Component({
-  selector: 'app-home', templateUrl: './home.component.html', styleUrls: ['./home.component.scss'], 
+  selector: 'app-home', templateUrl: './home.component.html', styleUrls: ['./home.component.scss'],
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, OnDestroy {
   elements = [
     ...place
   ]
@@ -89,6 +89,10 @@ export class HomeComponent implements OnInit {
   selectedOption: string = 'distance';
   showLabels: boolean = true;
   @ViewChildren(BaseChartDirective) charts: QueryList<BaseChartDirective>;
+  public barChartOptions: ChartConfiguration['options'] = {
+    responsive: true,
+  };
+  public barChartType: ChartType = 'bar';
 
   constructor(private snack: MatSnackBar,
               private http: HttpClient,
@@ -124,6 +128,10 @@ export class HomeComponent implements OnInit {
   }
 
   ngOnInit() {
+    if(localStorage.getItem('reload') === 'false') {
+        localStorage.setItem('reload', 'true')
+        window.location.reload()
+    }
     // @ts-ignore
     window.cytoscape = cytoscape({
       container: document.getElementById('cy'),
@@ -218,7 +226,7 @@ export class HomeComponent implements OnInit {
               console.log(data)
               let place = data.places[0]["place name"] || "Los Angeles"
               this.snack.open(`Loading Map for ${place}`, 'OK', {duration: 3000})
-              this.http.get("http://127.0.0.1:5000/process_address?address="+encodeURIComponent(place))
+              this.http.get("http://127.0.0.1:5000/process_address?address=" + encodeURIComponent(place))
                 .subscribe({
                   next: (data: any) => {
                     console.log(data)
@@ -395,6 +403,41 @@ export class HomeComponent implements OnInit {
     this.formGroup.get('map')?.setValue(this.form('zipcode'))
   }
 
+  getToolTip(endId: string) {
+    let value = this.getDistanceHere(endId)
+    if (value === false) return 'Select Start Node to Compute Distance'
+    let start = this.cy.getElementById(this.form('start')).data().name
+    let end = this.cy.getElementById(endId).data().name
+    return `${this.form('param')} from ${start} to ${end} is ${value}`
+  }
+
+  // events
+  public chartClicked({
+                        event,
+                        active,
+                      }: {
+    event: ChartEvent;
+    active: object[];
+  }): void {
+    console.log(event, active);
+  }
+
+  public chartHovered({
+                        event,
+                        active,
+                      }: {
+    event: ChartEvent;
+    active: object[];
+  }): void {
+    console.log(event, active);
+  }
+
+  ngOnDestroy(): void {
+    this.cy.destroy()
+    this.cy = null
+    window.cytoscape = null
+  }
+
   private recompute() {
     this.nodes = this.cy.nodes()
     console.log('Recomputing')
@@ -421,7 +464,7 @@ export class HomeComponent implements OnInit {
     let data = this.cy.nodes().map(ele => ele.data())
     console.log(data)
 
-    
+
     this.lineChartDistanceData = {
       labels: data.map(d => d.name),
       datasets: data.map(d => {
@@ -531,41 +574,6 @@ export class HomeComponent implements OnInit {
       })
     }, 500)
 
-  }
-
-  getToolTip(endId: string) {
-    let value = this.getDistanceHere(endId)
-    if (value === false) return 'Select Start Node to Compute Distance'
-    let start = this.cy.getElementById(this.form('start')).data().name
-    let end = this.cy.getElementById(endId).data().name
-    return `${this.form('param')} from ${start} to ${end} is ${value}`
-  }
-
-  public barChartOptions: ChartConfiguration['options'] = {
-    responsive: true,
-  };
-  
-  public barChartType: ChartType = 'bar';
-
-  // events
-  public chartClicked({
-    event,
-    active,
-  }: {
-    event: ChartEvent;
-    active: object[];
-  }): void {
-    console.log(event, active);
-  }
-
-  public chartHovered({
-    event,
-    active,
-  }: {
-    event: ChartEvent;
-    active: object[];
-  }): void {
-    console.log(event, active);
   }
 
 

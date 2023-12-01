@@ -1,8 +1,7 @@
-import {Component, OnInit} from '@angular/core';
-import cytoscape, {Core, NodeCollection, Singular} from 'cytoscape';
+import {AfterViewInit, Component, OnDestroy} from '@angular/core';
+import cytoscape, {Core, Singular} from 'cytoscape';
 import {FormControl, FormGroup} from "@angular/forms";
 import {MatSnackBar} from "@angular/material/snack-bar";
-import FloydWarshallAlgorithm from "../FloydWarshallAlgorithm";
 import {MatDialog} from "@angular/material/dialog";
 import {layout, styles, YELP_API_KEY, YELP_API_SEARCH} from "../constants";
 import {HttpClient} from "@angular/common/http";
@@ -16,7 +15,7 @@ import TSPAlgorithm from "../TSPAlgorithm";
   templateUrl: './tsp.component.html',
   styleUrls: ['./tsp.component.scss']
 })
-export class TspComponent implements OnInit {
+export class TspComponent implements AfterViewInit, OnDestroy {
   elements: any = []
   styles = [
     ...styles,
@@ -29,19 +28,12 @@ export class TspComponent implements OnInit {
       selector: 'edge', style: {
         'line-color': '#07a0ff',
         'target-arrow-color': '#07a0ff',
-        'target-arrow-shape': 'triangle',
-        'curve-style': 'bezier',
-        'label': 'data(distance)',
-        'width': 8,
-        'loop-direction': '90deg',
-        'loop-sweep': '-45deg',
       }
     }
   ]
   cy!: Core;
   tspOrder: Business[] = []
   elementData: any = null
-  nodes: NodeCollection | null = null
   businesses: Business[] = businesses as Business[]
   formGroup: FormGroup = new FormGroup({
     location: new FormControl(''),
@@ -49,7 +41,6 @@ export class TspComponent implements OnInit {
     latlng: new FormControl(''),
     customLocation: new FormControl('')
   })
-  floydInstances: { distance?: FloydWarshallAlgorithm, time: FloydWarshallAlgorithm }
 
   constructor(private snack: MatSnackBar,
               private http: HttpClient,
@@ -68,9 +59,6 @@ export class TspComponent implements OnInit {
     })
   }
 
-  get isEdge() {
-    return this.elementData !== null && this.elementData.source !== undefined
-  }
 
   get isBlocked() {
     return this.elementData !== null && this.elementData.isBlocked
@@ -101,7 +89,12 @@ export class TspComponent implements OnInit {
     // }
   }
 
-  ngOnInit() {
+  ngAfterViewInit() {
+    // Reload Webpage
+    if(localStorage.getItem('reload') === 'true') {
+      localStorage.setItem('reload', 'false')
+      window.location.reload()
+    }
     // @ts-ignore
     window.cytoscape = cytoscape({
       container: document.getElementById('cy'),
@@ -250,7 +243,13 @@ export class TspComponent implements OnInit {
     this.resetLayout()
   }
 
+  ngOnDestroy(): void {
+    this.cy.destroy()
+    this.cy = null
+    window.cytoscape = null
+  }
+
   private recompute() {
-   this.resetLayout()
+    this.resetLayout()
   }
 }
