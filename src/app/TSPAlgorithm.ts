@@ -4,14 +4,6 @@ export default class TSPAlgorithm {
   constructor(private nodes: Business[]) {
   }
 
-  getDistance(node1: Business, node2: Business): number {
-    let x1 = node1.coordinates.latitude
-    let y1 = node1.coordinates.longitude
-    let x2 = node2.coordinates.latitude
-    let y2 = node2.coordinates.longitude
-    return Math.sqrt(Math.pow(x1 - x2, 2) + Math.pow(y1 - y2, 2))
-  }
-
   solve() {
     let points = this.nodes.map(node => {
       return {
