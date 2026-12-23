@@ -1,6 +1,9 @@
-# Floyd Simulation
+# Floyd-Warshall Visualizer
 
-A Simulation for showing the working of Floyd Warshall Algorithm
+An interactive visualizer for the Floyd-Warshall shortest path algorithm and the Travelling Salesman Problem, built with Angular and Cytoscape.js.
+
+- **Live demo:** https://floydvisualizer.web.app
+- **Write-up:** https://keshav.codes/floyd-visualizer/
 
 
 ## Installation
