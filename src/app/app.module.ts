@@ -30,7 +30,6 @@ import {HttpClientModule} from "@angular/common/http";
 import { TspComponent } from './tsp/tsp.component';
 import {MatCardModule} from "@angular/material/card";
 import {MatListModule} from "@angular/material/list";
-import { GraphQLModule } from './graphql.module';
 
 
 @NgModule({
@@ -68,8 +67,6 @@ import { GraphQLModule } from './graphql.module';
     HttpClientModule,
     MatCardModule,
     MatListModule,
-    GraphQLModule,
-
   ],
   providers: [],
   bootstrap: [AppComponent]

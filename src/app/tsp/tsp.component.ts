@@ -5,7 +5,6 @@ import {MatSnackBar} from "@angular/material/snack-bar";
 import {MatDialog} from "@angular/material/dialog";
 import {layout, styles, YELP_API_KEY, YELP_API_SEARCH} from "../constants";
 import {HttpClient} from "@angular/common/http";
-import {Apollo} from "apollo-angular";
 import businesses from '../../assets/places/businesses.json'
 import {Business} from "../types";
 import TSPAlgorithm from "../TSPAlgorithm";
@@ -44,7 +43,6 @@ export class TspComponent implements AfterViewInit, OnDestroy {
 
   constructor(private snack: MatSnackBar,
               private http: HttpClient,
-              private apollo: Apollo,
               private dialog: MatDialog) {
     // @ts-ignore
     window.home = this
